@@ -2,7 +2,7 @@
    The video is uploaded in pieces (hosts like Netlify limit file size);
    it is joined back into one file here and saved on the device.
    Change VERSION whenever you upload new files, so tablets pick them up. */
-const VERSION = "fountains-ipad-v2";
+const VERSION = "fountains-ipad-v3";
 const FILES = [
   "./", "./index.html", "./manifest.webmanifest",
   "./whitenoise.mp3", "./keys.mp3", "./guitar.mp3", "./bass.mp3", "./percussion.mp3",

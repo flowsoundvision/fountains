@@ -3741,6 +3741,31 @@ setConsentLanguage("en");
      knobs need no rotation correction. (The Galaxy version already did this for the mood dot.) */
   isRotatedTablet = function () { return false; };
 
+  /* STILLNESS / MOVEMENT on Safari: every playbackRate change makes Safari pause the
+     video for a moment, so changing it ~60 times a second (the original smooth glide)
+     makes the picture stutter and fall out of step. Here the speed changes at most
+     about 3 times a second, in 0.05 steps, and the final position is always applied.
+     Safari also handles speeds above 2x badly when the sound goes through Web Audio,
+     so the top speed is 2.0x (was 2.12x). */
+  var SPEED_MIN = 0.12, SPEED_MAX = 2.0, SPEED_EVERY_MS = 320;
+  var speedTimer = null, lastSpeedChange = 0;
+  smoothPlaybackSpeed = function (target) {
+    targetPlaybackSpeed = target;
+    if (playbackAnimation) { cancelAnimationFrame(playbackAnimation); playbackAnimation = null; }
+    function apply() {
+      speedTimer = null;
+      var t = Math.max(SPEED_MIN, Math.min(SPEED_MAX, Math.round(targetPlaybackSpeed * 20) / 20));
+      if (Math.abs(t - visual.playbackRate) >= 0.04) {
+        visual.playbackRate = t;
+        lastSpeedChange = performance.now();
+      }
+      currentPlaybackSpeed = t;
+    }
+    var wait = SPEED_EVERY_MS - (performance.now() - lastSpeedChange);
+    if (wait <= 0 && !speedTimer) apply();
+    else if (!speedTimer) speedTimer = setTimeout(apply, Math.max(0, wait));
+  };
+
   /* Knobs turn like real knobs: hold and move the finger round the knob,
      clockwise to raise, anticlockwise to lower. Only the AMOUNT the finger turns is used,
      never where it points, so the value can never jump between 0 and 100.
