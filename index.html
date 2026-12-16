@@ -3741,6 +3741,25 @@ setConsentLanguage("en");
      knobs need no rotation correction. (The Galaxy version already did this for the mood dot.) */
   isRotatedTablet = function () { return false; };
 
+  /* Safari only lets sound start directly from a tap. The installation loads the music
+     before starting the video and white noise, so on the iPad Safari could block the
+     white noise and IMAGINATION faded the water into silence. Start both right inside
+     the tap (before the installation's own handler), and keep the white noise running. */
+  function startMediaInsideTap() {
+    if (started || finishing) return;
+    [whiteNoise, visual].forEach(function (m) {
+      try { var p = m.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    });
+  }
+  [startButton, noDataButton].forEach(function (b) {
+    b.addEventListener("click", startMediaInsideTap, true);
+  });
+  setInterval(function () {
+    if (started && !finishing && whiteNoise.paused) {
+      var p = whiteNoise.play(); if (p && p.catch) p.catch(function () {});
+    }
+  }, 1000);
+
   /* STILLNESS / MOVEMENT on Safari: every playbackRate change makes Safari pause the
      video for a moment, so changing it ~60 times a second (the original smooth glide)
      makes the picture stutter and fall out of step. Here the speed changes at most
