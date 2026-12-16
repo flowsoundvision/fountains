@@ -1,0 +1,3863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Fountains">
+<title>Fountains installation</title>
+<meta name="claude:search" content="An interactive audiovisual installation: a looping river video with sliders around it and a mood square with two knobs that reshape the water sound and a four-part music mix. Dark, minimal interface built for tablets. Similar to a generative soundscape or ambient sound mixer.">
+<style>html,body{margin:0;padding:0;background:#000}</style>
+
+<style id="galaxy-tab-layout-fix">
+/* Galaxy Tab landscape layout — preserve the original controls and JavaScript */
+html, body {
+  width:100% !important; height:100% !important; margin:0 !important;
+  padding:0 !important; overflow:hidden !important; background:#000 !important;
+}
+* { box-sizing:border-box; }
+#installation {
+  position:fixed !important; inset:0 !important;
+  width:100vw !important; height:100vh !important; height:100dvh !important;
+  max-width:none !important; min-height:0 !important;
+  margin:0 !important; padding:clamp(10px,1.8vh,20px) clamp(14px,2vw,28px) !important;
+  overflow:hidden !important; background:#000 !important;
+  display:flex !important; align-items:center !important; justify-content:center !important;
+}
+.installation-layout {
+  width:100% !important; height:100% !important; max-width:none !important;
+  margin:0 !important;
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) clamp(220px,20vw,285px) !important;
+  gap:clamp(16px,2vw,30px) !important;
+  align-items:center !important;
+  min-width:0 !important; min-height:0 !important;
+}
+.canvas {
+  width:100% !important; height:auto !important;
+  max-height:100% !important; aspect-ratio:1.55 / 1 !important;
+  min-width:0 !important;
+  display:grid !important;
+  grid-template-columns:clamp(36px,4vw,54px) minmax(0,1fr) clamp(36px,4vw,54px) !important;
+  grid-template-rows:clamp(36px,5vh,52px) minmax(0,1fr) clamp(36px,5vh,52px) !important;
+  gap:clamp(4px,.7vw,10px) !important;
+}
+.video-container { min-width:0 !important; min-height:0 !important; width:100% !important; height:100% !important; }
+#visual { width:100% !important; height:100% !important; object-fit:cover !important; }
+.control { min-width:0 !important; gap:clamp(8px,1vw,14px) !important; font-size:clamp(9px,.75vw,12px) !important; letter-spacing:1px !important; }
+.control input {
+  flex:1 1 auto !important; width:auto !important; min-width:0 !important;
+  height:44px !important; min-height:44px !important;
+  touch-action:none !important; -webkit-appearance:none !important; appearance:none !important;
+  background:transparent !important; accent-color:#eee !important; cursor:pointer !important;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height:4px !important; background:#777 !important; border-radius:4px !important;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance:none !important; appearance:none !important;
+  width:24px !important; height:24px !important; margin-top:-10px !important;
+  border-radius:50% !important; background:#f2f2f2 !important; border:0 !important;
+}
+input[type="range"]::-moz-range-track { height:4px !important; background:#777 !important; border-radius:4px !important; }
+input[type="range"]::-moz-range-thumb { width:24px !important; height:24px !important; border:0 !important; border-radius:50% !important; background:#f2f2f2 !important; }
+.side-control {
+  position:relative !important; width:100% !important; height:92% !important;
+  display:flex !important; flex-direction:column !important; align-items:center !important;
+  justify-content:space-between !important; overflow:visible !important;
+  font-size:clamp(9px,.75vw,12px) !important;
+}
+.side-control input {
+  position:absolute !important; left:50% !important; top:50% !important;
+  width:min(58vh,520px) !important; height:44px !important; min-height:44px !important;
+  padding:0 !important; margin:0 !important;
+  transform:translate(-50%,-50%) rotate(-90deg) !important;
+  transform-origin:center center !important;
+  direction:ltr !important; writing-mode:horizontal-tb !important;
+  -webkit-appearance:none !important; appearance:none !important;
+  touch-action:none !important; z-index:5 !important;
+}
+.vertical-label { writing-mode:vertical-rl !important; transform:rotate(180deg) !important; }
+.mood-section {
+  width:100% !important; min-width:0 !important; height:100% !important;
+  display:flex !important; flex-direction:column !important;
+  align-items:center !important; justify-content:center !important;
+  gap:0 !important;
+}
+.mood-square { width:min(100%,260px) !important; height:clamp(150px,24vh,210px) !important; flex:none !important; }
+.corner-label { font-size:clamp(8px,.65vw,10px) !important; }
+.mood-instruction { margin-top:10px !important; font-size:clamp(8px,.6vw,10px) !important; }
+.intensity-controls { width:100% !important; gap:clamp(10px,1.5vw,22px) !important; margin-top:clamp(18px,3vh,28px) !important; }
+.intensity-section { min-width:0 !important; gap:10px !important; }
+.intensity-label { font-size:clamp(8px,.6vw,10px) !important; letter-spacing:1px !important; }
+.intensity-knob { width:clamp(54px,6vw,68px) !important; height:clamp(54px,6vw,68px) !important; flex:none !important; }
+.intensity-value { font-size:11px !important; }
+.finish-section { margin-top:clamp(28px,5vh,55px) !important; }
+#finishButton { padding:13px 25px !important; font-size:11px !important; }
+#startOverlay { padding:clamp(12px,2vh,24px) !important; }
+.consent-box { width:min(90%,620px) !important; max-width:620px !important; }
+.consent-box .language-choice { margin-bottom:clamp(12px,2vh,22px) !important; }
+#consentText { font-size:clamp(13px,1.05vw,16px) !important; line-height:1.65 !important; margin:0 auto clamp(14px,2vh,22px) !important; }
+.consent-button, .consent-secondary {
+  max-width:360px !important; min-height:48px !important;
+  padding:14px 18px !important; font-size:clamp(10px,.8vw,12px) !important;
+  margin:10px auto !important;
+}
+.language-button { font-size:13px !important; padding:8px !important; }
+#invitationOverlay, #questionnaireOverlay, #thankYouOverlay { overflow-y:auto !important; -webkit-overflow-scrolling:touch !important; }
+@media (orientation:portrait) {
+  #installation { position:relative !important; inset:auto !important; width:100% !important; height:auto !important; min-height:100vh !important; transform:none !important; overflow:visible !important; }
+  .installation-layout { height:auto !important; grid-template-columns:1fr !important; }
+  .canvas { width:100% !important; }
+}
+</style>
+
+
+<style id="galaxy-tab-final-control-tweaks">
+/* Keep the vertical slider labels visible and remove Android's boxed range UI. */
+.side-control { position:relative !important; overflow:visible !important; }
+.side-control .vertical-label {
+  position:relative !important; z-index:4 !important;
+  display:block !important; pointer-events:none !important;
+  color:#e6e6e6 !important; opacity:1 !important;
+  text-shadow:0 1px 3px #000 !important;
+}
+.side-control input[type="range"] {
+  position:absolute !important; left:50% !important; top:50% !important;
+  width:min(48vh,420px) !important; height:40px !important;
+  min-height:40px !important; max-width:none !important;
+  margin:0 !important; padding:0 !important;
+  transform:translate(-50%,-50%) rotate(-90deg) !important;
+  transform-origin:center center !important;
+  -webkit-appearance:none !important; appearance:none !important;
+  border:0 !important; outline:0 !important; box-shadow:none !important;
+  border-radius:0 !important; background:transparent !important;
+  color:transparent !important; direction:ltr !important;
+  writing-mode:horizontal-tb !important;
+  touch-action:pan-x !important; z-index:2 !important;
+}
+.side-control input[type="range"]::-webkit-slider-runnable-track {
+  height:3px !important; border:0 !important; border-radius:3px !important;
+  background:#777 !important; box-shadow:none !important;
+}
+.side-control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance:none !important; appearance:none !important;
+  width:19px !important; height:19px !important; margin-top:-8px !important;
+  border:0 !important; border-radius:50% !important;
+  background:#f2f2f2 !important; box-shadow:none !important;
+}
+.side-control input[type="range"]::-moz-range-track {
+  height:3px !important; border:0 !important; border-radius:3px !important;
+  background:#777 !important;
+}
+.side-control input[type="range"]::-moz-range-thumb {
+  width:19px !important; height:19px !important; border:0 !important;
+  border-radius:50% !important; background:#f2f2f2 !important;
+}
+/* The mood marker follows the finger's screen position, not a rotated-axis mapping. */
+#moodSquare { touch-action:none !important; }
+#moodDot { pointer-events:none !important; }
+</style>
+
+</head>
+<body>
+<div id="installation">
+
+  <div class="installation-layout">
+
+    <div class="canvas">
+
+      <div class="control top-control">
+        <span>STILLNESS</span>
+        <input id="movement" type="range" min="0" max="100" value="50">
+        <span>MOVEMENT</span>
+      </div>
+
+      <div class="side-control left-control">
+        <span class="vertical-label">IMAGINATION</span>
+        <input id="imagination" type="range" min="0" max="100" value="50">
+        <span class="vertical-label">REALITY</span>
+      </div>
+
+      <div class="video-container">
+        <video id="visual" loop playsinline preload="auto" crossorigin="anonymous">
+          <source src="fountains.mp4" type="video/mp4">
+        </video>
+
+        <div id="startOverlay">
+          <div class="consent-box">
+
+            <div class="language-choice">
+              <button id="consentEnglish" class="language-button active">EN</button>
+              <span>|</span>
+              <button id="consentLithuanian" class="language-button">LT</button>
+            </div>
+
+            <p id="consentText"></p>
+
+            <button id="startButton" class="consent-button"></button>
+            <button id="noDataButton" class="consent-secondary"></button>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="side-control right-control">
+        <span class="vertical-label">IMMERSED</span>
+        <input id="distance" type="range" min="0" max="100" value="50">
+        <span class="vertical-label">DISTANT</span>
+      </div>
+
+      <div class="control bottom-control">
+        <span>PRESENT</span>
+        <input id="memory" type="range" min="0" max="100" value="50">
+        <span>REFLECT</span>
+      </div>
+
+    </div>
+
+    <div class="mood-section">
+
+      <div class="mood-square" id="moodSquare">
+        <div class="corner-label top-left">SERENITY</div>
+        <div class="corner-label top-right">MYSTERY</div>
+        <div class="corner-label bottom-left">MELANCHOLY</div>
+        <div class="corner-label bottom-right">TENSION</div>
+        <div id="moodDot"></div>
+      </div>
+
+      <div class="mood-instruction">DRAG TO EXPLORE</div>
+
+      <div class="intensity-controls">
+
+        <div class="intensity-section">
+          <div class="intensity-label">ENVIRONMENT INTENSITY</div>
+
+          <button id="environmentIntensityKnob" class="intensity-knob"
+            type="button" role="slider" tabindex="0"
+            aria-label="Environment intensity"
+            aria-valuemin="0" aria-valuemax="100" aria-valuenow="75">
+            <span class="knob-indicator"></span>
+          </button>
+
+          <div id="environmentIntensityValue" class="intensity-value">75%</div>
+        </div>
+
+        <div class="intensity-section">
+          <div class="intensity-label">MUSIC INTENSITY</div>
+
+          <button id="intensityKnob" class="intensity-knob"
+            type="button" role="slider" tabindex="0"
+            aria-label="Music intensity"
+            aria-valuemin="0" aria-valuemax="100" aria-valuenow="25">
+            <span class="knob-indicator"></span>
+          </button>
+
+          <div id="musicIntensityValue" class="intensity-value">25%</div>
+        </div>
+
+      </div>
+
+      <div class="finish-section">
+        <button id="finishButton">FINISH</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <audio id="whiteNoise" crossorigin="anonymous" loop preload="auto">
+    <source src="whitenoise.mp3" type="audio/mpeg">
+  </audio>
+
+
+  <!-- QUESTIONNAIRE INVITATION -->
+
+  <div id="invitationOverlay">
+    <div class="invitation-box">
+
+      <div class="language-choice">
+        <button id="invitationEnglish" class="language-button active">EN</button>
+        <span>|</span>
+        <button id="invitationLithuanian" class="language-button">LT</button>
+      </div>
+
+      <p id="invitationText"></p>
+
+      <div class="invitation-buttons">
+        <button id="questionnaireYes"></button>
+        <button id="questionnaireNo"></button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- QUESTIONNAIRE -->
+
+  <div id="questionnaireOverlay">
+
+    <div class="questionnaire-box">
+
+      <div class="questionnaire-top">
+
+        <button id="skipQuestionnaire"></button>
+
+        <div class="language-choice">
+          <button id="englishButton" class="language-button active">EN</button>
+          <span>|</span>
+          <button id="lithuanianButton" class="language-button">LT</button>
+        </div>
+
+      </div>
+
+      <h2 id="questionnaireTitle">YOUR EXPERIENCE</h2>
+
+      <p id="questionnaireIntro"></p>
+      <p id="scaleDescription" class="scale-description"></p>
+
+      <div id="ratingQuestions">
+
+        <div class="rating-question" data-question="personalisation">
+          <p class="question-text"></p>
+          <div class="rating-options"></div>
+        </div>
+
+        <div class="rating-question" data-question="attention">
+          <p class="question-text"></p>
+          <div class="rating-options"></div>
+        </div>
+
+        <div class="rating-question" data-question="immersion">
+          <p class="question-text"></p>
+          <div class="rating-options"></div>
+        </div>
+
+        <div class="rating-question" data-question="environment">
+          <p class="question-text"></p>
+          <div class="rating-options"></div>
+        </div>
+
+        <div class="rating-question" data-question="return">
+          <p class="question-text"></p>
+          <div class="rating-options"></div>
+        </div>
+
+      </div>
+
+      <div class="written-questions">
+        <label for="commentExperience" id="labelExperience"></label>
+        <textarea id="commentExperience" maxlength="500"></textarea>
+      </div>
+
+      <p id="questionnaireError" role="alert"></p>
+
+      <button id="submitButton">CONFIRM</button>
+
+    </div>
+
+  </div>
+
+
+  <!-- THANK YOU -->
+
+  <div id="thankYouOverlay">
+    <div id="thankYouMessage"></div>
+  </div>
+
+</div>
+
+
+<style>
+
+#installation {
+  width: 100%;
+  max-width: 1250px;
+  margin: auto;
+  padding: 10px 0;
+  background: #000;
+  color: #f2f2f2;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.installation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 255px;
+  gap: 25px;
+  align-items: center;
+}
+
+.canvas {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1.55 / 1;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  grid-template-rows: 38px minmax(0, 1fr) 38px;
+  gap: 4px;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.video-container {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #111;
+}
+
+#visual {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform-origin: center center;
+}
+
+#startOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.65);
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.consent-box {
+  width: 100%;
+  max-width: 410px;
+  text-align: center;
+}
+
+.consent-box .language-choice {
+  margin-bottom: 20px;
+}
+
+#consentText {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #ddd;
+  margin: 0 auto 22px;
+}
+
+.consent-button,
+.consent-secondary {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  margin: 10px auto;
+  padding: 13px 15px;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.consent-button {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.8);
+  color: white;
+}
+
+.consent-secondary {
+  background: transparent;
+  border: 1px solid #555;
+  color: #bbb;
+}
+
+.consent-button:hover,
+.consent-secondary:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: white;
+  color: white;
+}
+
+.consent-button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #e6e6e6;
+  white-space: nowrap;
+}
+
+.top-control {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.bottom-control {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.side-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 95%;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #e6e6e6;
+}
+
+.left-control {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.right-control {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.vertical-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+input[type="range"] {
+  accent-color: #eee;
+  cursor: pointer;
+  height: 2px;
+}
+
+.control input {
+  width: 55%;
+}
+
+.side-control input {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 3px;
+  height: 60%;
+} }
+
+.mood-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.mood-square {
+  width: 230px;
+  max-width: 100%;
+  height: 150px;
+  border: 1px solid #555;
+  position: relative;
+  background:
+    linear-gradient(to right, transparent 49.8%, #292929 50%, transparent 50.2%),
+    linear-gradient(to bottom, transparent 49.8%, #292929 50%, transparent 50.2%);
+  touch-action: none;
+  cursor: crosshair;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.corner-label {
+  position: absolute;
+  font-size: 8px;
+  letter-spacing: 1.4px;
+  color: #bdbdbd;
+  pointer-events: none;
+}
+
+.top-left { top: 10px; left: 10px; }
+.top-right { top: 10px; right: 10px; }
+.bottom-left { bottom: 10px; left: 10px; }
+.bottom-right { bottom: 10px; right: 10px; }
+
+#moodDot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px rgba(255,255,255,0.4);
+  pointer-events: none;
+}
+
+.mood-instruction {
+  margin-top: 9px;
+  font-size: 7px;
+  letter-spacing: 2px;
+  color: #777;
+}
+
+.intensity-controls {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 28px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.intensity-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.intensity-label {
+  font-size: 7px;
+  letter-spacing: 1.4px;
+  color: #bdbdbd;
+  white-space: nowrap;
+}
+
+.intensity-knob {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid #666;
+  background: radial-gradient(circle at 35% 30%, #292929, #090909 75%);
+  position: relative;
+  cursor: grab;
+  padding: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.intensity-knob:active {
+  cursor: grabbing;
+}
+
+.intensity-value {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #aaa;
+  margin-top: -6px;
+}
+
+.knob-indicator {
+  position: absolute;
+  width: 2px;
+  height: 13px;
+  background: #eee;
+  top: 5px;
+  left: calc(50% - 1px);
+  transform-origin: 1px 19px;
+  pointer-events: none;
+}
+
+.finish-section {
+  margin-top: 100px;
+}
+
+#finishButton {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.7);
+  color: #fff;
+  padding: 11px 32px;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  cursor: pointer;
+}
+
+#finishButton:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: white;
+}
+
+
+/* LANGUAGE BUTTONS */
+
+.language-choice {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #777;
+}
+
+.language-button {
+  background: none;
+  border: none;
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.language-button.active {
+  color: #fff;
+}
+
+
+/* INVITATION AND QUESTIONNAIRE */
+
+#invitationOverlay,
+#questionnaireOverlay,
+#thankYouOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #000;
+  color: #eee;
+  overflow-y: auto;
+  padding: 25px 15px;
+  box-sizing: border-box;
+}
+
+#invitationOverlay {
+  align-items: center;
+  justify-content: center;
+}
+
+.invitation-box {
+  width: 100%;
+  max-width: 500px;
+  margin: auto;
+  text-align: center;
+  padding: 20px;
+}
+
+.invitation-box .language-choice {
+  margin-bottom: 35px;
+}
+
+#invitationText {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #ccc;
+  margin-bottom: 30px;
+}
+
+.invitation-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.invitation-buttons button {
+  width: 100%;
+  max-width: 270px;
+  padding: 13px 20px;
+  background: transparent;
+  border: 1px solid #777;
+  color: #eee;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  cursor: pointer;
+}
+
+.invitation-buttons button:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: white;
+}
+
+.questionnaire-box {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: left;
+  padding: 15px 10px 35px;
+} }
+
+.questionnaire-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+#skipQuestionnaire {
+  background: transparent;
+  border: none;
+  color: #999;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-align: left;
+  cursor: pointer;
+  padding: 5px 0;
+}
+
+#skipQuestionnaire:hover {
+  color: white;
+}
+
+#questionnaireTitle {
+  font-size: 17px;
+  font-weight: normal;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+#questionnaireIntro {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.scale-description {
+  font-size: 10px;
+  color: #888;
+  margin-bottom: 25px;
+}
+
+.rating-question {
+  border-bottom: 1px solid #242424;
+  padding: 14px 0;
+}
+
+.question-text {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.rating-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  align-items: center;
+}
+
+.rating-option {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.rating-option input {
+  accent-color: white;
+  cursor: pointer;
+}
+
+.written-questions {
+  margin-top: 25px;
+}
+
+.written-questions label {
+  display: block;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #ddd;
+  margin: 20px 0 8px;
+}
+
+.written-questions textarea {
+  width: 100%;
+  min-height: 65px;
+  resize: vertical;
+  box-sizing: border-box;
+  background: #101010;
+  border: 1px solid #444;
+  color: #eee;
+  padding: 10px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
+
+#questionnaireError {
+  color: #e7a0a0;
+  font-size: 11px;
+  line-height: 1.5;
+  min-height: 17px;
+  margin-top: 15px;
+}
+
+#submitButton {
+  display: block;
+  margin: 20px auto 0;
+  padding: 12px 32px;
+  background: transparent;
+  color: #eee;
+  border: 1px solid #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+#submitButton:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+#thankYouOverlay {
+  align-items: center;
+  justify-content: center;
+}
+
+#thankYouMessage {
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+
+/* SMALLER SCREENS */
+
+@media (max-width: 650px) {
+
+  .installation-layout {
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: 12px;
+  }
+
+  .canvas {
+    grid-template-columns: 30px minmax(0, 1fr) 30px;
+  }
+
+  .control {
+    gap: 5px;
+    font-size: 7px;
+  }
+
+  .side-control {
+    font-size: 7px;
+  }
+
+  .mood-square {
+    width: 200px;
+    height: 140px;
+  }
+
+  .corner-label {
+    font-size: 7px;
+  }
+
+  .intensity-controls {
+    gap: 15px;
+  }
+
+  .intensity-label {
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+
+}
+
+@media (max-width: 430px) {
+
+  .installation-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .canvas {
+    aspect-ratio: 1.35 / 1;
+  }
+
+  .mood-square {
+    width: 230px;
+    height: 150px;
+  }
+
+  .rating-options {
+    gap: 10px;
+  }
+
+}
+
+
+/* TABLET LANDSCAPE */
+
+@media (orientation: landscape) and (min-width: 700px) {
+
+  #installation {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    min-height: 0;
+    padding: 8px 18px;
+    overflow: hidden;
+  }
+
+  .installation-layout {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0 auto;
+    grid-template-columns: minmax(0, 1fr) 255px;
+    gap: 25px;
+  }
+
+  .canvas {
+    max-height: 100%;
+    aspect-ratio: 1.55 / 1;
+  }
+
+}
+
+
+/* TABLET PORTRAIT — ROTATE THE INSTALLATION 90 DEGREES */
+
+@media (orientation: portrait) and (min-width: 700px) {
+
+  #installation {
+    position: fixed;
+    width: 100dvh;
+    height: 100vw;
+    max-width: none;
+    min-height: 0;
+    top: 0;
+    left: 100vw;
+    margin: 0;
+    padding: 8px 18px;
+    transform: rotate(90deg);
+    transform-origin: top left;
+    overflow: hidden;
+  }
+
+  .installation-layout {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    grid-template-columns: minmax(0, 1fr) 255px;
+    gap: 25px;
+  }
+
+  .canvas {
+    max-height: 100%;
+    aspect-ratio: 1.55 / 1;
+  }
+
+}
+
+</style>
+
+
+<script>
+
+/* =====================================================
+   SETTINGS AND ELEMENTS
+===================================================== */
+
+const RESEARCH_MODE = false;
+
+const GOOGLE_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycby7BNbzs00Vcr1TeICGsaPdXCVCIfkEUUYlLmfISpAHUI4JTOfoq6w8aqFOQDZIUd6m/exec";
+
+const visual = document.getElementById("visual");
+const whiteNoise = document.getElementById("whiteNoise");
+
+const movement = document.getElementById("movement");
+const imagination = document.getElementById("imagination");
+const distance = document.getElementById("distance");
+const memory = document.getElementById("memory");
+
+const moodSquare = document.getElementById("moodSquare");
+const moodDot = document.getElementById("moodDot");
+
+const intensityKnob = document.getElementById("intensityKnob");
+const environmentIntensityKnob =
+  document.getElementById("environmentIntensityKnob");
+
+const finishButton = document.getElementById("finishButton");
+const startOverlay = document.getElementById("startOverlay");
+const startButton = document.getElementById("startButton");
+const noDataButton = document.getElementById("noDataButton");
+
+const invitationOverlay = document.getElementById("invitationOverlay");
+const questionnaireOverlay = document.getElementById("questionnaireOverlay");
+const thankYouOverlay = document.getElementById("thankYouOverlay");
+
+const submitButton = document.getElementById("submitButton");
+const questionnaireError = document.getElementById("questionnaireError");
+
+
+/* =====================================================
+   LANGUAGE AND CONSENT
+===================================================== */
+
+let selectedLanguage = "en";
+let dataConsentGiven = false;
+
+const interfaceText = {
+
+  en: {
+    consent:
+      "This installation forms part of my final-semester master's project on personalised soundscapes and listening experiences. If you agree, interaction data, including control adjustments and session duration, will be collected to help me better understand how people experience and interact with the installation. This information is for my own understanding and will not be used as official research data. No names or contact details are requested. The questionnaire at the end is optional.",
+
+    agree: "AGREE — BEGIN",
+    decline: "CONTINUE WITHOUT DATA COLLECTION",
+
+    invitation:
+      "Would you like to complete a short, optional questionnaire about your experience? Your feedback will help me better understand how people experience and interact with the installation. No names or contact details are requested.",
+
+    yes: "YES — CONTINUE TO QUESTIONNAIRE",
+    no: "NO — RETURN TO START",
+
+    title: "YOUR EXPERIENCE",
+
+    intro:
+      "Please answer the following questions about your experience. All questions are optional.",
+
+    scale: "1 = Strongly disagree     5 = Strongly agree",
+
+    prefer: "Prefer not to answer",
+
+    experience:
+      "Is there anything else you'd like to share about your experience?",
+
+    skip: "SKIP QUESTIONNAIRE — RETURN TO START",
+
+    confirm: "CONFIRM",
+    saving: "SAVING...",
+
+    required:
+      "Please select an answer for each question, or choose Prefer not to answer.",
+
+    error:
+      "Your response could not be saved. Please try again.",
+
+    thankYou: "Thank you for participating.",
+
+    questions: [
+      "I felt able to shape the sound experience according to my personal preferences.",
+      "The installation encouraged me to pay closer attention to the qualities and details of sound.",
+      "I found the experience of interacting with the sound and visuals immersive.",
+      "The installation made me think differently about how we experience familiar environments through sound.",
+      "I would like to experience a personalised soundscape like this again."
+    ]
+  },
+
+  lt: {
+    consent:
+      "Ši instaliacija yra mano paskutinio semestro magistro projekto apie personalizuotus garsovaizdžius ir klausymosi patirtis dalis. Jei sutiksite, bus renkami sąveikos duomenys, įskaitant valdiklių pakeitimus ir sesijos trukmę, kad galėčiau geriau suprasti, kaip žmonės patiria instaliaciją ir su ja sąveikauja. Ši informacija skirta mano paties supratimui ir nebus naudojama kaip oficialūs mokslinių tyrimų duomenys. Vardų ar kontaktinių duomenų neprašoma. Pabaigoje pateikiama anketa yra neprivaloma.",
+
+    agree: "SUTINKU — PRADĖTI",
+    decline: "TĘSTI BE DUOMENŲ RINKIMO",
+
+    invitation:
+      "Ar norėtumėte užpildyti trumpą, neprivalomą anketą apie savo patirtį? Jūsų atsiliepimai padės man geriau suprasti, kaip žmonės patiria instaliaciją ir su ja sąveikauja. Vardų ar kontaktinių duomenų neprašoma.",
+
+    yes: "TAIP — TĘSTI Į KLAUSIMYNĄ",
+    no: "NE — GRĮŽTI Į PRADŽIĄ",
+
+    title: "JŪSŲ PATIRTIS",
+
+    intro:
+      "Atsakykite į šiuos klausimus apie savo patirtį. Į visus klausimus atsakyti neprivaloma.",
+
+    scale: "1 = Visiškai nesutinku     5 = Visiškai sutinku",
+
+    prefer: "Nenoriu atsakyti",
+
+    experience:
+      "Ar norėtumėte dar kuo nors pasidalyti apie savo patirtį, įskaitant tai, kaip jautėtės klausydamiesi garsų ar stebėdami vaizdus?",
+
+    skip: "PRALEISTI KLAUSIMYNĄ — GRĮŽTI Į PRADŽIĄ",
+
+    confirm: "PATVIRTINTI",
+    saving: "SAUGOMA...",
+
+    required:
+      "Pasirinkite atsakymą į kiekvieną klausimą arba pasirinkite „Nenoriu atsakyti“.",
+
+    error:
+      "Nepavyko išsaugoti jūsų atsakymų. Bandykite dar kartą.",
+
+    thankYou: "Ačiū, kad dalyvavote.",
+
+    questions: [
+      "Jaučiau, kad galiu formuoti garso patirtį pagal savo asmeninius pageidavimus.",
+      "Instaliacija paskatino mane atidžiau įsiklausyti į garso savybes ir detales.",
+      "Sąveika su garsu ir vaizdu man sukūrė įtraukiančią patirtį.",
+      "Instaliacija paskatino mane kitaip pagalvoti apie tai, kaip garsas veikia mūsų patirtį pažįstamoje aplinkoje.",
+      "Norėčiau dar kartą patirti tokį personalizuotą garsovaizdį."
+    ]
+  }
+
+};
+
+
+function setConsentLanguage(language) {
+
+  selectedLanguage = language;
+
+  const t = interfaceText[language];
+
+  document.getElementById("consentText").textContent = t.consent;
+  startButton.textContent = t.agree;
+  noDataButton.textContent = t.decline;
+
+  document.getElementById("consentEnglish").classList.toggle(
+    "active", language === "en"
+  );
+
+  document.getElementById("consentLithuanian").classList.toggle(
+    "active", language === "lt"
+  );
+
+}
+
+
+function setInvitationLanguage(language) {
+
+  selectedLanguage = language;
+
+  const t = interfaceText[language];
+
+  document.getElementById("invitationText").textContent = t.invitation;
+  document.getElementById("questionnaireYes").textContent = t.yes;
+  document.getElementById("questionnaireNo").textContent = t.no;
+
+  document.getElementById("invitationEnglish").classList.toggle(
+    "active", language === "en"
+  );
+
+  document.getElementById("invitationLithuanian").classList.toggle(
+    "active", language === "lt"
+  );
+
+}
+
+
+document.getElementById("consentEnglish").addEventListener("click", () => {
+  setConsentLanguage("en");
+});
+
+document.getElementById("consentLithuanian").addEventListener("click", () => {
+  setConsentLanguage("lt");
+});
+
+document.getElementById("invitationEnglish").addEventListener("click", () => {
+  setInvitationLanguage("en");
+});
+
+document.getElementById("invitationLithuanian").addEventListener("click", () => {
+  setInvitationLanguage("lt");
+});
+
+
+/* =====================================================
+   FOUR MUSICAL STEMS
+===================================================== */
+
+const musicalStems = [
+
+  {
+    name: "KEYS",
+    url: "keys.mp3"
+  },
+
+  {
+    name: "GUITAR",
+    url: "guitar.mp3"
+  },
+
+  {
+    name: "BASS",
+    url: "bass.mp3"
+  },
+
+  {
+    name: "PERCUSSION",
+    url: "percussion.mp3"
+  }
+
+];
+
+
+/* =====================================================
+   SESSION STATE
+===================================================== */
+
+let audioContext = null;
+
+let started = false;
+let finishing = false;
+let startPromise = null;
+
+let videoWatchdog = null;
+
+let sessionStartTime = null;
+let finalSessionData = null;
+
+let averageTracking = null;
+let averageSampleTimer = null;
+
+let adjustmentCounts = {
+  stillness: 0,
+  imagination: 0,
+  distance: 0,
+  presentReflect: 0,
+  musicPosition: 0,
+  musicIntensity: 0,
+  environmentIntensity: 0
+};
+
+let questionnaireInactivityTimer = null;
+const questionnaireInactivityLimit = 30000;
+
+let invitationTimer = null;
+const invitationInactivityLimit = 30000;
+
+let inactivityTimer = null;
+const installationInactivityLimit = 120000;
+
+let dotX = 0.5;
+let dotY = 0.5;
+
+let draggingDot = false;
+let draggingKnob = null;
+
+let intensity = 25;
+let environmentIntensity = 75;
+
+
+/* =====================================================
+   AUDIO NODES
+===================================================== */
+
+let visualSource;
+let noiseSource;
+
+let fountainGain;
+let noiseGain;
+let environmentMasterGain;
+
+let distanceFilter;
+let memoryFilter;
+
+let dryGain;
+let reverbGain;
+let convolver;
+
+let delayNode;
+let delayWetGain;
+let feedbackGain;
+let echoMasterGain;
+
+let musicMasterGain;
+let musicCompressor;
+let musicToneFilter;
+let musicDryGain;
+
+let musicReverb;
+let musicReverbGain;
+
+let musicDelay;
+let musicDelayGain;
+let musicFeedbackGain;
+
+let musicTremoloGain;
+let tremoloOscillator;
+let tremoloDepthGain;
+
+let stemGains = [];
+let musicBuffers = [];
+let musicLoaded = false;
+let musicLoadingPromise = null;
+let musicSources = [];
+
+let playbackAnimation = null;
+let currentPlaybackSpeed = 1;
+let targetPlaybackSpeed = 1;
+
+
+/* =====================================================
+   AUDIO HELPERS
+===================================================== */
+
+function smoothParameter(parameter, target, time = 0.25) {
+
+  if (!audioContext || !parameter) return;
+
+  const now = audioContext.currentTime;
+
+  if (typeof parameter.cancelAndHoldAtTime === "function") {
+    parameter.cancelAndHoldAtTime(now);
+  } else {
+    parameter.cancelScheduledValues(now);
+    parameter.setValueAtTime(parameter.value, now);
+  }
+
+  parameter.setTargetAtTime(target, now, time);
+
+}
+
+
+function rampGain(gainNode, target, duration = 0.5) {
+
+  if (!audioContext || !gainNode) return;
+
+  const now = audioContext.currentTime;
+  const gain = gainNode.gain;
+
+  if (typeof gain.cancelAndHoldAtTime === "function") {
+    gain.cancelAndHoldAtTime(now);
+  } else {
+    gain.cancelScheduledValues(now);
+    gain.setValueAtTime(gain.value, now);
+  }
+
+  gain.linearRampToValueAtTime(target, now + duration);
+
+}
+
+
+function getMusicMasterLevel() {
+
+  const normalized = intensity / 100;
+
+  return 0.46 * Math.pow(normalized, 1.8);
+
+}
+
+
+function getEnvironmentMasterLevel() {
+
+  const normalized = environmentIntensity / 100;
+
+  return Math.pow(normalized, 1.4);
+
+}
+
+
+function createImpulse() {
+
+  const length = audioContext.sampleRate * 3;
+
+  const impulse = audioContext.createBuffer(
+    2, length, audioContext.sampleRate
+  );
+
+  for (let channel = 0; channel < 2; channel++) {
+
+    const data = impulse.getChannelData(channel);
+
+    for (let i = 0; i < length; i++) {
+      data[i] =
+        (Math.random() * 2 - 1) *
+        Math.pow(1 - i / length, 2.5);
+    }
+
+  }
+
+  return impulse;
+
+}
+
+
+/* =====================================================
+   LOAD MUSIC
+===================================================== */
+
+async function loadMusicRecordings() {
+
+  if (musicLoaded) return;
+  if (musicLoadingPromise) return musicLoadingPromise;
+
+  musicLoadingPromise = (async () => {
+
+    const loadedBuffers = await Promise.all(
+
+      musicalStems.map(async stem => {
+
+        const response = await fetch(stem.url);
+
+        if (!response.ok) {
+          throw new Error("Could not load " + stem.name);
+        }
+
+        const arrayBuffer = await response.arrayBuffer();
+
+        return await audioContext.decodeAudioData(arrayBuffer);
+
+      })
+
+    );
+
+    musicBuffers = loadedBuffers;
+    musicLoaded = true;
+
+  })();
+
+  try {
+    await musicLoadingPromise;
+  } finally {
+    musicLoadingPromise = null;
+  }
+
+}
+
+
+/* =====================================================
+   INITIALISE AUDIO
+===================================================== */
+
+function initialiseAudio() {
+
+  if (audioContext) return;
+
+  audioContext = new (
+    window.AudioContext || window.webkitAudioContext
+  )();
+
+
+  visualSource = audioContext.createMediaElementSource(visual);
+
+  fountainGain = audioContext.createGain();
+
+  distanceFilter = audioContext.createBiquadFilter();
+  distanceFilter.type = "lowpass";
+
+  memoryFilter = audioContext.createBiquadFilter();
+  memoryFilter.type = "lowpass";
+
+  dryGain = audioContext.createGain();
+
+  convolver = audioContext.createConvolver();
+  convolver.buffer = createImpulse();
+
+  reverbGain = audioContext.createGain();
+
+  environmentMasterGain = audioContext.createGain();
+  environmentMasterGain.gain.value = getEnvironmentMasterLevel();
+
+  visualSource.connect(fountainGain);
+
+  fountainGain.connect(distanceFilter);
+  distanceFilter.connect(memoryFilter);
+
+  memoryFilter.connect(dryGain);
+  dryGain.connect(environmentMasterGain);
+
+  memoryFilter.connect(convolver);
+  convolver.connect(reverbGain);
+  reverbGain.connect(environmentMasterGain);
+
+
+  delayNode = audioContext.createDelay(1.5);
+  delayNode.delayTime.value = 0.08;
+
+  delayWetGain = audioContext.createGain();
+  delayWetGain.gain.value = 0;
+
+  feedbackGain = audioContext.createGain();
+  feedbackGain.gain.value = 0;
+
+  echoMasterGain = audioContext.createGain();
+  echoMasterGain.gain.value = 0;
+
+  memoryFilter.connect(delayNode);
+
+  delayNode.connect(delayWetGain);
+  delayWetGain.connect(echoMasterGain);
+
+  delayNode.connect(feedbackGain);
+  feedbackGain.connect(delayNode);
+
+  echoMasterGain.connect(environmentMasterGain);
+  environmentMasterGain.connect(audioContext.destination);
+
+
+  noiseSource = audioContext.createMediaElementSource(whiteNoise);
+
+  noiseGain = audioContext.createGain();
+  noiseGain.gain.value = 0;
+
+  noiseSource.connect(noiseGain);
+  noiseGain.connect(distanceFilter);
+
+
+  musicMasterGain = audioContext.createGain();
+  musicMasterGain.gain.value = 0;
+
+  musicCompressor = audioContext.createDynamicsCompressor();
+
+  musicCompressor.threshold.value = -12;
+  musicCompressor.knee.value = 12;
+  musicCompressor.ratio.value = 3;
+  musicCompressor.attack.value = 0.01;
+  musicCompressor.release.value = 0.25;
+
+  musicMasterGain.connect(musicCompressor);
+  musicCompressor.connect(audioContext.destination);
+
+
+  musicToneFilter = audioContext.createBiquadFilter();
+  musicToneFilter.type = "lowpass";
+  musicToneFilter.frequency.value = 9000;
+
+  musicDryGain = audioContext.createGain();
+  musicDryGain.gain.value = 1;
+
+  musicTremoloGain = audioContext.createGain();
+  musicTremoloGain.gain.value = 1;
+
+  tremoloOscillator = audioContext.createOscillator();
+  tremoloOscillator.type = "sine";
+  tremoloOscillator.frequency.value = 2;
+
+  tremoloDepthGain = audioContext.createGain();
+  tremoloDepthGain.gain.value = 0;
+
+  tremoloOscillator.connect(tremoloDepthGain);
+  tremoloDepthGain.connect(musicTremoloGain.gain);
+
+  tremoloOscillator.start();
+
+  musicToneFilter.connect(musicDryGain);
+  musicDryGain.connect(musicTremoloGain);
+  musicTremoloGain.connect(musicMasterGain);
+
+
+  musicReverb = audioContext.createConvolver();
+  musicReverb.buffer = createImpulse();
+
+  musicReverbGain = audioContext.createGain();
+  musicReverbGain.gain.value = 0;
+
+  musicToneFilter.connect(musicReverb);
+  musicReverb.connect(musicReverbGain);
+  musicReverbGain.connect(musicMasterGain);
+
+
+  musicDelay = audioContext.createDelay(1.5);
+  musicDelay.delayTime.value = 0.15;
+
+  musicDelayGain = audioContext.createGain();
+  musicDelayGain.gain.value = 0;
+
+  musicFeedbackGain = audioContext.createGain();
+  musicFeedbackGain.gain.value = 0;
+
+  musicToneFilter.connect(musicDelay);
+
+  musicDelay.connect(musicDelayGain);
+  musicDelayGain.connect(musicMasterGain);
+
+  musicDelay.connect(musicFeedbackGain);
+  musicFeedbackGain.connect(musicDelay);
+
+
+  stemGains = [];
+
+  musicalStems.forEach(() => {
+
+    const stemGain = audioContext.createGain();
+    stemGain.gain.value = 0;
+    stemGain.connect(musicToneFilter);
+    stemGains.push(stemGain);
+
+  });
+
+}
+
+
+/* =====================================================
+   VIDEO LOOP
+===================================================== */
+
+async function keepVideoPlaying() {
+
+  if (!started || finishing) return;
+  if (visual.error || visual.readyState < 2) return;
+
+  visual.loop = true;
+
+  if (visual.ended) {
+    try { visual.currentTime = 0; } catch (error) {}
+  }
+
+  if (visual.paused && !visual.seeking) {
+
+    try {
+      await visual.play();
+    } catch (error) {
+      console.warn("Video playback retry:", error);
+    }
+
+  }
+
+}
+
+
+function startVideoWatchdog() {
+
+  clearInterval(videoWatchdog);
+
+  visual.loop = true;
+
+  videoWatchdog = setInterval(keepVideoPlaying, 1000);
+
+}
+
+
+visual.addEventListener("ended", () => {
+
+  if (!started || finishing) return;
+
+  visual.currentTime = 0;
+
+  visual.play().catch(error => {
+    console.warn("Video loop restart:", error);
+  });
+
+});
+
+
+visual.addEventListener("error", () => {
+  console.warn("Video playback error. Waiting for recovery.");
+});
+
+
+/* =====================================================
+   SESSION DATA TRACKING
+===================================================== */
+
+function beginSessionTracking() {
+
+  sessionStartTime = Date.now();
+
+  adjustmentCounts = {
+    stillness: 0,
+    imagination: 0,
+    distance: 0,
+    presentReflect: 0,
+    musicPosition: 0,
+    musicIntensity: 0,
+    environmentIntensity: 0
+  };
+
+}
+
+
+function getCurrentControlPositions() {
+
+  return {
+    stillness: Number(movement.value),
+    imagination: Number(imagination.value),
+    distance: Number(distance.value),
+    presentReflect: Number(memory.value),
+    musicX: dotX,
+    musicY: dotY,
+    musicIntensity: intensity,
+    environmentIntensity: environmentIntensity
+  };
+
+}
+
+
+function beginAverageTracking() {
+
+  clearInterval(averageSampleTimer);
+
+  const keys = [
+    "stillness",
+    "imagination",
+    "distance",
+    "presentReflect",
+    "musicX",
+    "musicY",
+    "musicIntensity",
+    "environmentIntensity"
+  ];
+
+  const totals = {};
+
+  keys.forEach(key => totals[key] = 0);
+
+  averageTracking = {
+    lastSampleTime: performance.now(),
+    totalMilliseconds: 0,
+    totals
+  };
+
+  averageSampleTimer = setInterval(sampleAveragePositions, 100);
+
+}
+
+
+function sampleAveragePositions() {
+
+  if (!averageTracking || !started || !dataConsentGiven) return;
+
+  const now = performance.now();
+
+  const elapsed = Math.max(
+    0, now - averageTracking.lastSampleTime
+  );
+
+  if (elapsed <= 0) return;
+
+  const positions = getCurrentControlPositions();
+
+  Object.keys(averageTracking.totals).forEach(key => {
+    averageTracking.totals[key] += positions[key] * elapsed;
+  });
+
+  averageTracking.totalMilliseconds += elapsed;
+  averageTracking.lastSampleTime = now;
+
+}
+
+
+function finishAverageTracking() {
+
+  if (!averageTracking) {
+    return getCurrentControlPositions();
+  }
+
+  sampleAveragePositions();
+
+  clearInterval(averageSampleTimer);
+  averageSampleTimer = null;
+
+  const tracking = averageTracking;
+  averageTracking = null;
+
+  const totalTime = tracking.totalMilliseconds;
+
+  if (totalTime <= 0) {
+    return getCurrentControlPositions();
+  }
+
+  const average = {};
+
+  Object.keys(tracking.totals).forEach(key => {
+    average[key] = tracking.totals[key] / totalTime;
+  });
+
+  return {
+    stillness: Number(average.stillness.toFixed(1)),
+    imagination: Number(average.imagination.toFixed(1)),
+    distance: Number(average.distance.toFixed(1)),
+    presentReflect: Number(average.presentReflect.toFixed(1)),
+    musicX: Number(average.musicX.toFixed(3)),
+    musicY: Number(average.musicY.toFixed(3)),
+    musicIntensity: Number(average.musicIntensity.toFixed(1)),
+    environmentIntensity: Number(average.environmentIntensity.toFixed(1))
+  };
+
+}
+
+
+/* =====================================================
+   START INSTALLATION
+===================================================== */
+
+async function startInstallation(consent) {
+
+  if (started || finishing || startPromise) return;
+
+  dataConsentGiven = consent;
+
+  startButton.disabled = true;
+
+  startPromise = (async () => {
+
+    initialiseAudio();
+
+    await audioContext.resume();
+
+    await loadMusicRecordings();
+
+    if (finishing) return;
+
+    if (dataConsentGiven) {
+      beginSessionTracking();
+    }
+
+    started = true;
+
+    if (dataConsentGiven) {
+      beginAverageTracking();
+    }
+
+    startOverlay.style.display = "none";
+    finishButton.style.display = "inline-block";
+
+    musicMasterGain.gain.setValueAtTime(
+      0, audioContext.currentTime
+    );
+
+    rampGain(musicMasterGain, getMusicMasterLevel(), 1);
+    rampGain(environmentMasterGain, getEnvironmentMasterLevel(), 1);
+
+    visual.loop = true;
+
+    await Promise.allSettled([
+      visual.play(),
+      whiteNoise.play()
+    ]);
+
+    startVideoWatchdog();
+
+    updateControls();
+    updateMusicMix();
+    startMusicSystem();
+
+    resetInstallationInactivityTimer();
+
+  })();
+
+  try {
+
+    await startPromise;
+
+  } catch (error) {
+
+    console.error("Installation could not start:", error);
+
+    started = false;
+    clearTimeout(inactivityTimer);
+    inactivityTimer = null;
+
+    clearInterval(averageSampleTimer);
+    averageSampleTimer = null;
+    averageTracking = null;
+
+    startOverlay.style.display = "flex";
+    startButton.textContent =
+      interfaceText[selectedLanguage].agree;
+
+  } finally {
+
+    startButton.disabled = false;
+    startPromise = null;
+
+  }
+
+}
+
+
+startButton.addEventListener("click", () => {
+  startInstallation(true);
+});
+
+noDataButton.addEventListener("click", () => {
+  startInstallation(false);
+});
+
+
+/* =====================================================
+   MUSIC MIXER
+===================================================== */
+
+function getMoodWeights() {
+
+  const x = dotX;
+  const y = dotY;
+
+  return [
+    (1 - x) * (1 - y),
+    x * (1 - y),
+    (1 - x) * y,
+    x * y
+  ];
+
+}
+
+
+function updateMusicMix() {
+
+  if (!audioContext || stemGains.length !== 4) return;
+
+  const weights = getMoodWeights();
+
+  weights.forEach((weight, index) => {
+    smoothParameter(stemGains[index].gain, weight, 0.24);
+  });
+
+}
+
+
+function startMusicSystem() {
+
+  stopMusicSystem();
+
+  musicBuffers.forEach((buffer, index) => {
+
+    if (!buffer) return;
+
+    const source = audioContext.createBufferSource();
+
+    source.buffer = buffer;
+    source.loop = true;
+    source.loopStart = 0;
+    source.loopEnd = buffer.duration;
+
+    source.connect(stemGains[index]);
+    source.start(0);
+
+    musicSources.push(source);
+
+  });
+
+  updateMusicMix();
+
+}
+
+
+function stopMusicSystem() {
+
+  musicSources.forEach(source => {
+
+    try { source.stop(); } catch (error) {}
+    try { source.disconnect(); } catch (error) {}
+
+  });
+
+  musicSources = [];
+
+}
+
+
+/* =====================================================
+   MUSIC DOT — INCLUDING ROTATED TABLET COORDINATES
+===================================================== */
+
+function isRotatedTablet() {
+
+  return window.matchMedia(
+    "(orientation: portrait) and (min-width: 700px)"
+  ).matches;
+
+}
+
+
+function setDotPosition(event) {
+
+  const rect = moodSquare.getBoundingClientRect();
+
+  let pointerX = (event.clientX - rect.left) / rect.width;
+  let pointerY = (event.clientY - rect.top) / rect.height;
+
+  /*
+    When the whole installation is rotated clockwise,
+    screen coordinates must be converted back into
+    the mood square's original local coordinates.
+  */
+
+  // The tablet installation is displayed in landscape, so map touch
+  // coordinates directly to the visible mood square.
+  let newX = pointerX;
+  let newY = pointerY;
+
+  newX = Math.max(0, Math.min(1, newX));
+  newY = Math.max(0, Math.min(1, newY));
+
+  if (dataConsentGiven && started &&
+      (Math.abs(newX - dotX) > 0.002 ||
+       Math.abs(newY - dotY) > 0.002)) {
+    adjustmentCounts.musicPosition++;
+  }
+
+  dotX = newX;
+  dotY = newY;
+
+  moodDot.style.left = `${dotX * 100}%`;
+  moodDot.style.top = `${dotY * 100}%`;
+
+  updateMusicMix();
+
+}
+
+
+moodSquare.addEventListener("pointerdown", event => {
+
+  event.preventDefault();
+
+  draggingDot = true;
+
+  if (started) resetInstallationInactivityTimer();
+
+  moodSquare.setPointerCapture(event.pointerId);
+
+  setDotPosition(event);
+
+});
+
+
+moodSquare.addEventListener("pointermove", event => {
+
+  if (!draggingDot) return;
+
+  event.preventDefault();
+
+  if (started) resetInstallationInactivityTimer();
+
+  setDotPosition(event);
+
+});
+
+
+moodSquare.addEventListener("pointerup", () => {
+  draggingDot = false;
+});
+
+moodSquare.addEventListener("pointercancel", () => {
+  draggingDot = false;
+});
+
+moodSquare.addEventListener("lostpointercapture", () => {
+  draggingDot = false;
+});
+
+
+/* =====================================================
+   INTENSITY KNOBS
+===================================================== */
+
+function updateKnobDisplay(knob, value) {
+
+  const angle = -135 + (value / 100) * 270;
+
+  const indicator = knob.querySelector(".knob-indicator");
+
+  indicator.style.transform = `rotate(${angle}deg)`;
+
+  knob.setAttribute("aria-valuenow", Math.round(value));
+
+  const valueDisplay = document.getElementById(
+    knob.id === "intensityKnob"
+      ? "musicIntensityValue"
+      : "environmentIntensityValue"
+  );
+
+  if (valueDisplay) {
+    valueDisplay.textContent = `${Math.round(value)}%`;
+  }
+
+}
+
+
+function updateMusicIntensity() {
+
+  if (!audioContext || !musicMasterGain || !started) return;
+
+  smoothParameter(
+    musicMasterGain.gain,
+    getMusicMasterLevel(),
+    0.4
+  );
+
+}
+
+
+function updateEnvironmentIntensity() {
+
+  if (!audioContext || !environmentMasterGain || !started) return;
+
+  smoothParameter(
+    environmentMasterGain.gain,
+    getEnvironmentMasterLevel(),
+    0.4
+  );
+
+}
+
+
+function setKnobFromPointer(event, knob, type) {
+
+  const rect = knob.getBoundingClientRect();
+
+  const centreX = rect.left + rect.width / 2;
+  const centreY = rect.top + rect.height / 2;
+
+  let dx = event.clientX - centreX;
+  let dy = event.clientY - centreY;
+
+  /*
+    Convert pointer movement back to the knob's
+    original coordinates when the tablet is rotated.
+  */
+
+  if (isRotatedTablet()) {
+    const screenDX = dx;
+    dx = dy;
+    dy = -screenDX;
+  }
+
+  let angle = Math.atan2(dy, dx) * (180 / Math.PI);
+
+  angle += 90;
+
+  if (angle > 180) angle -= 360;
+
+  angle = Math.max(-135, Math.min(135, angle));
+
+  const newValue = ((angle + 135) / 270) * 100;
+
+  if (type === "music") {
+
+    if (dataConsentGiven && started &&
+        Math.abs(newValue - intensity) > 0.5) {
+      adjustmentCounts.musicIntensity++;
+    }
+
+    intensity = newValue;
+
+    updateKnobDisplay(intensityKnob, intensity);
+    updateMusicIntensity();
+
+  } else {
+
+    if (dataConsentGiven && started &&
+        Math.abs(newValue - environmentIntensity) > 0.5) {
+      adjustmentCounts.environmentIntensity++;
+    }
+
+    environmentIntensity = newValue;
+
+    updateKnobDisplay(environmentIntensityKnob, environmentIntensity);
+    updateEnvironmentIntensity();
+
+  }
+
+}
+
+
+function attachIntensityKnob(knob, type) {
+
+  knob.addEventListener("pointerdown", event => {
+
+    event.preventDefault();
+
+    draggingKnob = type;
+
+    if (started) resetInstallationInactivityTimer();
+
+    knob.setPointerCapture(event.pointerId);
+
+    setKnobFromPointer(event, knob, type);
+
+  });
+
+
+  knob.addEventListener("pointermove", event => {
+
+    if (draggingKnob !== type) return;
+
+    event.preventDefault();
+
+    if (started) resetInstallationInactivityTimer();
+
+    setKnobFromPointer(event, knob, type);
+
+  });
+
+  knob.addEventListener("pointerup", () => {
+    if (draggingKnob === type) draggingKnob = null;
+  });
+
+
+  knob.addEventListener("pointercancel", () => {
+    if (draggingKnob === type) draggingKnob = null;
+  });
+
+
+  knob.addEventListener("lostpointercapture", () => {
+    if (draggingKnob === type) draggingKnob = null;
+  });
+
+
+  knob.addEventListener("keydown", event => {
+
+    let currentValue =
+      type === "music" ? intensity : environmentIntensity;
+
+    let newValue = currentValue;
+
+    if (event.key === "ArrowUp" || event.key === "ArrowRight") {
+      newValue = Math.min(100, currentValue + 5);
+    } else if (
+      event.key === "ArrowDown" || event.key === "ArrowLeft"
+    ) {
+      newValue = Math.max(0, currentValue - 5);
+    } else if (event.key === "Home") {
+      newValue = 0;
+    } else if (event.key === "End") {
+      newValue = 100;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+
+    if (started && newValue !== currentValue) {
+      resetInstallationInactivityTimer();
+    }
+
+    if (type === "music") {
+
+      if (dataConsentGiven && started && newValue !== intensity) {
+        adjustmentCounts.musicIntensity++;
+      }
+
+      intensity = newValue;
+
+      updateKnobDisplay(intensityKnob, intensity);
+      updateMusicIntensity();
+
+    } else {
+
+      if (
+        dataConsentGiven &&
+        started &&
+        newValue !== environmentIntensity
+      ) {
+        adjustmentCounts.environmentIntensity++;
+      }
+
+      environmentIntensity = newValue;
+
+      updateKnobDisplay(environmentIntensityKnob, environmentIntensity);
+      updateEnvironmentIntensity();
+
+    }
+
+  });
+
+}
+
+
+attachIntensityKnob(intensityKnob, "music");
+attachIntensityKnob(environmentIntensityKnob, "environment");
+
+
+/* =====================================================
+   VIDEO PLAYBACK SPEED
+===================================================== */
+
+function smoothPlaybackSpeed(target) {
+
+  targetPlaybackSpeed = target;
+
+  if (playbackAnimation) return;
+
+  let lastFrame = performance.now();
+
+  function animate(now) {
+
+    const elapsed = Math.min((now - lastFrame) / 1000, 0.05);
+
+    lastFrame = now;
+
+    const smoothing = 1 - Math.exp(-elapsed / 0.18);
+
+    currentPlaybackSpeed +=
+      (targetPlaybackSpeed - currentPlaybackSpeed) * smoothing;
+
+    visual.playbackRate = currentPlaybackSpeed;
+
+    if (Math.abs(targetPlaybackSpeed - currentPlaybackSpeed) > 0.001) {
+
+      playbackAnimation = requestAnimationFrame(animate);
+
+    } else {
+
+      currentPlaybackSpeed = targetPlaybackSpeed;
+      visual.playbackRate = targetPlaybackSpeed;
+      playbackAnimation = null;
+
+    }
+
+  }
+
+  playbackAnimation = requestAnimationFrame(animate);
+
+}
+
+
+/* =====================================================
+   UPDATE ENVIRONMENTAL AND MUSIC CONTROLS
+===================================================== */
+
+function updateControls() {
+
+  if (!started) return;
+
+  const move = Number(movement.value) / 100;
+
+  const imaginationValue = Number(imagination.value) / 100;
+
+  const distanceValue = 1 - (Number(distance.value) / 100);
+
+  const memoryValue = Number(memory.value) / 100;
+
+
+  /* STILLNESS / MOVEMENT */
+
+  const playbackSpeed = 0.12 + move * 2.0;
+
+  smoothPlaybackSpeed(playbackSpeed);
+
+  const tremoloSpeed = 1.5 + move * 6;
+  const tremoloDepth = move * 0.28;
+
+  smoothParameter(tremoloOscillator.frequency, tremoloSpeed, 0.35);
+  smoothParameter(tremoloDepthGain.gain, tremoloDepth, 0.35);
+
+
+  /* IMAGINATION / REALITY */
+
+  const fountainLevel =
+    Math.cos(imaginationValue * Math.PI / 2);
+
+  const noiseLevel =
+    Math.sin(imaginationValue * Math.PI / 2);
+
+  smoothParameter(fountainGain.gain, fountainLevel, 0.3);
+  smoothParameter(noiseGain.gain, noiseLevel * 0.95, 0.3);
+
+  const musicTone = 1800 + (1 - imaginationValue) * 16200;
+
+  smoothParameter(musicToneFilter.frequency, musicTone, 0.7);
+
+
+  /* IMMERSED / DISTANT */
+
+  smoothParameter(
+    distanceFilter.frequency,
+    18000 - distanceValue * 15000,
+    0.6
+  );
+
+  const directLevel = 1 - distanceValue * 0.65;
+
+  smoothParameter(
+    dryGain.gain,
+    directLevel * (1 - memoryValue * 0.65),
+    0.6
+  );
+
+  smoothParameter(
+    reverbGain.gain,
+    0.05 + distanceValue * 1.35 + memoryValue * 0.4,
+    0.6
+  );
+
+  smoothParameter(
+    musicDryGain.gain,
+    1 - distanceValue * 0.45,
+    0.6
+  );
+
+  smoothParameter(
+    musicReverbGain.gain,
+    0.08 + distanceValue * 0.85,
+    0.6
+  );
+
+
+  /* PRESENT / REFLECT */
+
+  smoothParameter(
+    memoryFilter.frequency,
+    18000 - memoryValue * 17500,
+    0.85
+  );
+
+  smoothParameter(echoMasterGain.gain, memoryValue, 0.75);
+
+  smoothParameter(
+    delayNode.delayTime,
+    0.08 + memoryValue * 0.7,
+    1.2
+  );
+
+  smoothParameter(feedbackGain.gain, memoryValue * 0.28, 0.8);
+
+  smoothParameter(musicDelayGain.gain, memoryValue * 0.42, 0.8);
+
+  smoothParameter(
+    musicDelay.delayTime,
+    0.12 + memoryValue * 0.65,
+    1.2
+  );
+
+  smoothParameter(
+    musicFeedbackGain.gain,
+    memoryValue * 0.22,
+    0.8
+  );
+
+
+  /* VISUAL EFFECTS */
+
+  const brightness = 1 + imaginationValue * 0.8;
+  const saturation = 1 + imaginationValue * 0.9;
+  const hue = imaginationValue * 35;
+  const contrast = 1 + imaginationValue * 0.35;
+
+  const immersionValue = 1 - distanceValue;
+  const zoom = 0.65 + immersionValue * 1.15;
+
+  const distanceBrightness = 1 - distanceValue * 0.12;
+  const blur = memoryValue * 9;
+  const memoryBrightness = 1 - memoryValue * 0.18;
+
+  visual.style.filter =
+    `brightness(${brightness * distanceBrightness * memoryBrightness})
+     saturate(${saturation})
+     hue-rotate(${hue}deg)
+     contrast(${contrast})
+     blur(${blur}px)`;
+
+  visual.style.transform = `scale(${zoom})`;
+
+}
+
+
+/* =====================================================
+   INSTALLATION INACTIVITY TIMEOUT
+===================================================== */
+
+function resetInstallationInactivityTimer() {
+
+  clearTimeout(inactivityTimer);
+
+  if (!started || finishing) return;
+
+  inactivityTimer = setTimeout(async () => {
+
+    if (!started || finishing) return;
+
+    finishing = true;
+
+    if (dataConsentGiven) {
+      finalSessionData = captureSessionData();
+    } else {
+      finalSessionData = null;
+    }
+
+    await stopInstallationPlayback();
+
+    finishing = false;
+
+    if (dataConsentGiven && finalSessionData) {
+      await saveInteractionData();
+    }
+
+    resetInstallation();
+
+  }, installationInactivityLimit);
+
+}
+
+
+/* =====================================================
+   COUNT SLIDER ADJUSTMENTS
+===================================================== */
+
+const sliderTracking = [
+  [movement, "stillness"],
+  [imagination, "imagination"],
+  [distance, "distance"],
+  [memory, "presentReflect"]
+];
+
+sliderTracking.forEach(([slider, name]) => {
+
+  slider.addEventListener("pointerdown", () => {
+    if (started) resetInstallationInactivityTimer();
+  });
+
+  slider.addEventListener("keydown", () => {
+    if (started) resetInstallationInactivityTimer();
+  });
+
+  slider.addEventListener("input", () => {
+
+    if (started) {
+      resetInstallationInactivityTimer();
+    }
+
+    if (dataConsentGiven && started) {
+      adjustmentCounts[name]++;
+    }
+
+    updateControls();
+
+  });
+
+});
+
+
+/* =====================================================
+   CAPTURE SESSION DATA
+===================================================== */
+
+function getMusicCorner() {
+
+  if (dotX < 0.5 && dotY < 0.5) return "Serenity";
+  if (dotX >= 0.5 && dotY < 0.5) return "Mystery";
+  if (dotX < 0.5 && dotY >= 0.5) return "Melancholy";
+
+  return "Tension";
+
+}
+
+
+function captureSessionData() {
+
+  const duration = sessionStartTime
+    ? Math.round((Date.now() - sessionStartTime) / 1000)
+    : 0;
+
+  const averagePositions = finishAverageTracking();
+
+  return {
+
+    sessionDuration: duration,
+
+    musicX: Number(dotX.toFixed(3)),
+    musicY: Number(dotY.toFixed(3)),
+
+    musicCorner: getMusicCorner(),
+
+    musicIntensity: Math.round(intensity),
+    environmentIntensity: Math.round(environmentIntensity),
+
+    sliders: {
+      stillness: Number(movement.value),
+      imagination: Number(imagination.value),
+      distance: Number(distance.value),
+      presentReflect: Number(memory.value)
+    },
+
+    averagePositions,
+
+    adjustmentCounts: { ...adjustmentCounts },
+
+    language: selectedLanguage,
+
+    researchMode: RESEARCH_MODE
+
+  };
+
+}
+
+
+/* =====================================================
+   SAVE DATA
+===================================================== */
+
+function sendDataToGoogleSheets(data) {
+
+  return new Promise((resolve, reject) => {
+
+    const callbackName =
+      "researchCallback_" + Date.now() + "_" +
+      Math.floor(Math.random() * 100000);
+
+    const script = document.createElement("script");
+
+    let completed = false;
+
+    const timeout = setTimeout(() => {
+
+      if (completed) return;
+
+      completed = true;
+      cleanup();
+
+      reject(new Error("The server did not respond in time."));
+
+    }, 20000);
+
+
+    function cleanup() {
+
+      clearTimeout(timeout);
+
+      if (script.parentNode) {
+        script.parentNode.removeChild(script);
+      }
+
+      try {
+        delete window[callbackName];
+      } catch (error) {
+        window[callbackName] = undefined;
+      }
+
+    }
+
+
+    window[callbackName] = function(result) {
+
+      if (completed) return;
+
+      completed = true;
+      cleanup();
+
+      if (result && result.success === true) {
+        resolve(result);
+      } else {
+        reject(new Error(
+          result && result.error
+            ? result.error
+            : "The spreadsheet did not confirm the submission."
+        ));
+      }
+
+    };
+
+
+    script.onerror = function() {
+
+      if (completed) return;
+
+      completed = true;
+      cleanup();
+
+      reject(new Error("Could not contact the research spreadsheet."));
+
+    };
+
+
+    const url =
+      GOOGLE_SCRIPT_URL +
+      "?callback=" + encodeURIComponent(callbackName) +
+      "&payload=" + encodeURIComponent(JSON.stringify(data));
+
+    script.src = url;
+
+    document.body.appendChild(script);
+
+  });
+
+}
+
+
+async function saveInteractionData(questionnaire = null) {
+
+  if (!dataConsentGiven || !finalSessionData) return;
+
+  const submission = {
+    ...finalSessionData,
+    language: selectedLanguage
+  };
+
+  if (questionnaire) {
+    submission.questionnaire = questionnaire;
+  }
+
+  try {
+
+    await sendDataToGoogleSheets(submission);
+
+    return true;
+
+  } catch (error) {
+
+    console.error("Research data submission error:", error);
+
+    return false;
+
+  }
+
+}
+
+
+/* =====================================================
+   STOP PLAYBACK
+===================================================== */
+
+async function stopInstallationPlayback() {
+
+  clearInterval(videoWatchdog);
+  videoWatchdog = null;
+
+  rampGain(fountainGain, 0, 0.45);
+  rampGain(noiseGain, 0, 0.45);
+  rampGain(dryGain, 0, 0.45);
+  rampGain(reverbGain, 0, 0.45);
+  rampGain(echoMasterGain, 0, 0.45);
+  rampGain(musicMasterGain, 0, 0.45);
+
+  await new Promise(resolve => setTimeout(resolve, 500));
+
+  stopMusicSystem();
+
+  whiteNoise.pause();
+  whiteNoise.currentTime = 0;
+
+  visual.pause();
+  visual.currentTime = 0;
+  visual.loop = true;
+
+  if (playbackAnimation) {
+    cancelAnimationFrame(playbackAnimation);
+    playbackAnimation = null;
+  }
+
+  currentPlaybackSpeed = 1;
+  targetPlaybackSpeed = 1;
+  visual.playbackRate = 1;
+
+  started = false;
+
+  finishButton.style.display = "none";
+
+}
+
+
+/* =====================================================
+   FINISH INSTALLATION
+===================================================== */
+
+async function finishInstallation() {
+
+  if (!started || finishing) return;
+
+  finishing = true;
+
+  clearTimeout(inactivityTimer);
+
+  if (dataConsentGiven) {
+    finalSessionData = captureSessionData();
+  } else {
+    finalSessionData = null;
+  }
+
+  await stopInstallationPlayback();
+
+  finishing = false;
+
+  if (dataConsentGiven) {
+
+    setInvitationLanguage(selectedLanguage);
+
+    invitationOverlay.style.display = "flex";
+
+    clearTimeout(invitationTimer);
+
+    invitationTimer = setTimeout(() => {
+      finishWithoutQuestionnaire();
+    }, invitationInactivityLimit);
+
+  } else {
+
+    resetInstallation();
+
+  }
+
+}
+
+
+finishButton.addEventListener("click", finishInstallation);
+
+
+/* =====================================================
+   QUESTIONNAIRE INVITATION
+===================================================== */
+
+function finishWithoutQuestionnaire() {
+
+  clearTimeout(invitationTimer);
+
+  invitationOverlay.style.display = "none";
+
+  saveInteractionData().finally(() => {
+    resetInstallation();
+  });
+
+}
+
+
+document.getElementById("questionnaireNo").addEventListener(
+  "click",
+  finishWithoutQuestionnaire
+);
+
+
+document.getElementById("questionnaireYes").addEventListener(
+  "click",
+  () => {
+
+    clearTimeout(invitationTimer);
+
+    invitationOverlay.style.display = "none";
+
+    resetQuestionnaire();
+
+    questionnaireOverlay.style.display = "block";
+
+    resetQuestionnaireInactivityTimer();
+
+  }
+);
+
+
+/* =====================================================
+   QUESTIONNAIRE LANGUAGE
+===================================================== */
+
+function setQuestionnaireLanguage(language) {
+
+  selectedLanguage = language;
+
+  const t = interfaceText[language];
+
+  document.getElementById("questionnaireTitle").textContent = t.title;
+  document.getElementById("questionnaireIntro").textContent = t.intro;
+  document.getElementById("scaleDescription").textContent = t.scale;
+  document.getElementById("labelExperience").textContent = t.experience;
+
+  document.getElementById("skipQuestionnaire").textContent = t.skip;
+
+  submitButton.textContent = t.confirm;
+
+  document.getElementById("englishButton").classList.toggle(
+    "active", language === "en"
+  );
+
+  document.getElementById("lithuanianButton").classList.toggle(
+    "active", language === "lt"
+  );
+
+  document.querySelectorAll(".rating-question").forEach(
+    (question, index) => {
+
+      question.querySelector(".question-text").textContent =
+        t.questions[index];
+
+      question.querySelectorAll(".prefer-label").forEach(label => {
+        label.textContent = t.prefer;
+      });
+
+    }
+  );
+
+  questionnaireError.textContent = "";
+
+}
+
+
+document.getElementById("englishButton").addEventListener("click", () => {
+  setQuestionnaireLanguage("en");
+  resetQuestionnaireInactivityTimer();
+});
+
+document.getElementById("lithuanianButton").addEventListener("click", () => {
+  setQuestionnaireLanguage("lt");
+  resetQuestionnaireInactivityTimer();
+});
+
+
+/* =====================================================
+   BUILD RATING OPTIONS
+===================================================== */
+
+document.querySelectorAll(".rating-question").forEach(question => {
+
+  const container = question.querySelector(".rating-options");
+
+  for (let value = 1; value <= 5; value++) {
+
+    const label = document.createElement("label");
+    label.className = "rating-option";
+
+    const input = document.createElement("input");
+
+    input.type = "radio";
+    input.name = question.dataset.question;
+    input.value = value;
+
+    const text = document.createElement("span");
+    text.textContent = value;
+
+    label.appendChild(input);
+    label.appendChild(text);
+
+    container.appendChild(label);
+
+  }
+
+
+  const preferLabel = document.createElement("label");
+  preferLabel.className = "rating-option";
+
+  const preferInput = document.createElement("input");
+
+  preferInput.type = "radio";
+  preferInput.name = question.dataset.question;
+  preferInput.value = "prefer_not_to_answer";
+
+  const preferText = document.createElement("span");
+  preferText.className = "prefer-label";
+
+  preferLabel.appendChild(preferInput);
+  preferLabel.appendChild(preferText);
+
+  container.appendChild(preferLabel);
+
+});
+
+
+/* =====================================================
+   RESET QUESTIONNAIRE
+===================================================== */
+
+function resetQuestionnaire() {
+
+  clearTimeout(questionnaireInactivityTimer);
+
+  document.querySelectorAll(
+    '.rating-question input[type="radio"]'
+  ).forEach(input => {
+    input.checked = false;
+  });
+
+  document.getElementById("commentExperience").value = "";
+
+  submitButton.disabled = false;
+
+  questionnaireError.textContent = "";
+
+  setQuestionnaireLanguage(selectedLanguage);
+
+}
+
+
+/* =====================================================
+   COLLECT QUESTIONNAIRE ANSWERS
+===================================================== */
+
+function collectQuestionnaire() {
+
+  const ratings = {};
+
+  const questions = document.querySelectorAll(".rating-question");
+
+  for (const question of questions) {
+
+    const selected = question.querySelector(
+      'input[type="radio"]:checked'
+    );
+
+    if (!selected) return null;
+
+    ratings[question.dataset.question] =
+      selected.value === "prefer_not_to_answer"
+        ? "prefer_not_to_answer"
+        : Number(selected.value);
+
+  }
+
+  return {
+
+    ratings,
+
+    comments: {
+      experience:
+        document.getElementById("commentExperience").value.trim()
+    }
+
+  };
+
+}
+
+
+/* =====================================================
+   QUESTIONNAIRE TIMEOUT
+===================================================== */
+
+function resetQuestionnaireInactivityTimer() {
+
+  clearTimeout(questionnaireInactivityTimer);
+
+  if (
+    questionnaireOverlay.style.display !== "block" ||
+    submitButton.disabled
+  ) {
+    return;
+  }
+
+  questionnaireInactivityTimer = setTimeout(() => {
+    skipQuestionnaire();
+  }, questionnaireInactivityLimit);
+
+}
+
+
+function skipQuestionnaire() {
+
+  if (questionnaireOverlay.style.display !== "block") return;
+
+  clearTimeout(questionnaireInactivityTimer);
+
+  questionnaireOverlay.style.display = "none";
+
+  saveInteractionData().finally(() => {
+    resetInstallation();
+  });
+
+}
+
+
+document.getElementById("skipQuestionnaire").addEventListener(
+  "click",
+  skipQuestionnaire
+);
+
+
+[
+  "pointerdown",
+  "input",
+  "change",
+  "keydown"
+].forEach(eventType => {
+
+  questionnaireOverlay.addEventListener(eventType, () => {
+    resetQuestionnaireInactivityTimer();
+  });
+
+});
+
+
+/* =====================================================
+   SUBMIT QUESTIONNAIRE
+===================================================== */
+
+async function submitQuestionnaire() {
+
+  if (!finalSessionData || !dataConsentGiven) return;
+
+  const questionnaire = collectQuestionnaire();
+
+  if (!questionnaire) {
+
+    questionnaireError.textContent =
+      interfaceText[selectedLanguage].required;
+
+    return;
+
+  }
+
+  clearTimeout(questionnaireInactivityTimer);
+
+  submitButton.disabled = true;
+
+  submitButton.textContent =
+    interfaceText[selectedLanguage].saving;
+
+  questionnaireError.textContent = "";
+
+  const submission = {
+    ...finalSessionData,
+    language: selectedLanguage,
+    questionnaire
+  };
+
+  try {
+
+    await sendDataToGoogleSheets(submission);
+
+    questionnaireOverlay.style.display = "none";
+
+    thankYouOverlay.style.display = "flex";
+
+    document.getElementById("thankYouMessage").textContent =
+      interfaceText[selectedLanguage].thankYou;
+
+    await new Promise(resolve => setTimeout(resolve, 2500));
+
+    thankYouOverlay.style.display = "none";
+
+    resetInstallation();
+
+  } catch (error) {
+
+    console.error("Research submission error:", error);
+
+    questionnaireError.textContent =
+      interfaceText[selectedLanguage].error;
+
+    submitButton.disabled = false;
+
+    submitButton.textContent =
+      interfaceText[selectedLanguage].confirm;
+
+    resetQuestionnaireInactivityTimer();
+
+  }
+
+}
+
+
+submitButton.addEventListener("click", submitQuestionnaire);
+
+
+/* =====================================================
+   RESET INSTALLATION
+===================================================== */
+
+function resetInstallation() {
+
+  clearTimeout(inactivityTimer);
+  inactivityTimer = null;
+  clearTimeout(questionnaireInactivityTimer);
+  clearTimeout(invitationTimer);
+  clearInterval(videoWatchdog);
+  clearInterval(averageSampleTimer);
+
+  videoWatchdog = null;
+  averageSampleTimer = null;
+  averageTracking = null;
+
+  draggingDot = false;
+  draggingKnob = null;
+
+  questionnaireOverlay.style.display = "none";
+  invitationOverlay.style.display = "none";
+  thankYouOverlay.style.display = "none";
+
+  started = false;
+  finishing = false;
+
+  dataConsentGiven = false;
+
+  finalSessionData = null;
+  sessionStartTime = null;
+
+  movement.value = 50;
+  imagination.value = 50;
+  distance.value = 50;
+  memory.value = 50;
+
+  dotX = 0.5;
+  dotY = 0.5;
+
+  moodDot.style.left = "50%";
+  moodDot.style.top = "50%";
+
+  intensity = 25;
+  environmentIntensity = 75;
+
+  updateKnobDisplay(intensityKnob, intensity);
+  updateKnobDisplay(environmentIntensityKnob, environmentIntensity);
+
+  visual.style.filter = "none";
+  visual.style.transform = "scale(1)";
+
+  if (audioContext) {
+
+    const now = audioContext.currentTime;
+
+    const resetParameter = (parameter, value) => {
+      parameter.cancelScheduledValues(now);
+      parameter.setTargetAtTime(value, now, 0.05);
+    };
+
+    resetParameter(fountainGain.gain, 1);
+    resetParameter(noiseGain.gain, 0);
+
+    resetParameter(environmentMasterGain.gain, getEnvironmentMasterLevel());
+
+    resetParameter(distanceFilter.frequency, 18000);
+    resetParameter(memoryFilter.frequency, 18000);
+
+    resetParameter(dryGain.gain, 1);
+    resetParameter(reverbGain.gain, 0);
+
+    resetParameter(echoMasterGain.gain, 0);
+    resetParameter(delayWetGain.gain, 0);
+    resetParameter(feedbackGain.gain, 0);
+    resetParameter(delayNode.delayTime, 0.08);
+
+    resetParameter(musicMasterGain.gain, 0);
+    resetParameter(musicToneFilter.frequency, 9000);
+
+    resetParameter(musicDryGain.gain, 1);
+    resetParameter(musicReverbGain.gain, 0);
+
+    resetParameter(musicDelayGain.gain, 0);
+    resetParameter(musicFeedbackGain.gain, 0);
+    resetParameter(musicDelay.delayTime, 0.15);
+
+    resetParameter(tremoloOscillator.frequency, 2);
+    resetParameter(tremoloDepthGain.gain, 0);
+    resetParameter(musicTremoloGain.gain, 1);
+
+    stemGains.forEach(gain => {
+      resetParameter(gain.gain, 0);
+    });
+
+  }
+
+  finishButton.style.display = "none";
+
+  startOverlay.style.display = "flex";
+
+  setConsentLanguage(selectedLanguage);
+
+}
+
+
+/* =====================================================
+   INITIAL POSITIONS
+===================================================== */
+
+moodDot.style.left = "50%";
+moodDot.style.top = "50%";
+
+updateKnobDisplay(intensityKnob, intensity);
+updateKnobDisplay(environmentIntensityKnob, environmentIntensity);
+
+setConsentLanguage("en");
+
+</script>
+
+
+<!-- =====================================================
+     OFFLINE DATA LOG (added — the installation code above is unchanged)
+     Every session and questionnaire is saved on this device first,
+     then sent to the Google Sheet whenever there is internet.
+     Open the results: tap the top-left corner of the screen 5 times quickly,
+     or add #data to the end of the page address.
+===================================================== -->
+<div id="dataHotspot" aria-hidden="true"></div>
+<div id="dataPanel" role="dialog" aria-label="Saved responses">
+  <div class="dp-box">
+    <div class="dp-head">
+      <h2>SAVED RESPONSES</h2>
+      <button id="dpClose" type="button">CLOSE</button>
+    </div>
+    <p id="dpSummary"></p>
+    <p id="dpSync"></p>
+    <p id="dpOffline"></p>
+    <div class="dp-actions">
+      <button id="dpCsv" type="button">DOWNLOAD CSV</button>
+      <button id="dpJson" type="button">DOWNLOAD JSON</button>
+      <button id="dpCopy" type="button">COPY CSV</button>
+      <button id="dpSend" type="button">SEND TO GOOGLE SHEET NOW</button>
+      <button id="dpClear" type="button" class="dp-danger">DELETE ALL</button>
+    </div>
+    <p id="dpMsg" role="status"></p>
+    <div class="dp-scroll">
+      <table id="dpTable">
+        <thead>
+          <tr><th>Saved</th><th>Length</th><th>Lang</th><th>Mood corner</th><th>Music %</th><th>Env %</th><th>Ratings (P·A·I·E·R)</th><th>Comment</th><th>Sheet</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="dp-note">Data is kept in this browser on this tablet. Clearing the browser's data or using a different browser will not show it, so download a copy regularly.</p>
+  </div>
+</div>
+
+<style>
+#dataHotspot {
+  position: fixed; top: 0; left: 0; width: 44px; height: 44px;
+  z-index: 2147483000; background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+#dataPanel {
+  display: none; position: fixed; inset: 0; z-index: 2147483001;
+  background: #000; color: #eee; overflow-y: auto;
+  font-family: Arial, sans-serif; padding: 20px 16px; box-sizing: border-box;
+}
+#dataPanel .dp-box { max-width: 1100px; margin: 0 auto; }
+#dataPanel .dp-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+#dataPanel h2 { font-size: 16px; font-weight: normal; letter-spacing: 3px; margin: 0; }
+#dataPanel p { font-size: 13px; line-height: 1.6; color: #bbb; margin: 10px 0; }
+#dataPanel button {
+  background: transparent; border: 1px solid #777; color: #eee;
+  font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 1.5px;
+  padding: 12px 16px; min-height: 44px; cursor: pointer;
+}
+#dataPanel button:hover, #dataPanel button:focus-visible { border-color: #fff; background: rgba(255,255,255,0.1); outline: none; }
+#dataPanel button:disabled { opacity: 0.5; cursor: wait; }
+#dataPanel .dp-danger { border-color: #8a4a4a; color: #e7a0a0; }
+#dataPanel .dp-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 6px; }
+#dpMsg { min-height: 20px; color: #fff !important; }
+#dataPanel .dp-scroll { overflow-x: auto; border-top: 1px solid #333; margin-top: 10px; }
+#dpTable { width: 100%; border-collapse: collapse; font-size: 12px; }
+#dpTable th { text-align: left; font-weight: normal; color: #888; letter-spacing: 1px; padding: 10px 8px; white-space: nowrap; border-bottom: 1px solid #333; }
+#dpTable td { padding: 9px 8px; border-bottom: 1px solid #1e1e1e; vertical-align: top; color: #ddd; }
+#dpTable td.dp-c { min-width: 220px; color: #bbb; }
+#dataPanel .dp-note { font-size: 11px; color: #777; margin-top: 18px; }
+</style>
+
+<script>
+(function () {
+
+  const STORE_KEY = "fountainsInstallationResponses";
+  const sendToSheet = sendDataToGoogleSheets;   // the original sender, kept as it is
+  let syncing = false;
+  let lastSyncNote = "";
+
+  function readAll() {
+    try {
+      const list = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+
+  function writeAll(list) {
+    localStorage.setItem(STORE_KEY, JSON.stringify(list));
+  }
+
+  function localStamp(d) {
+    const p = n => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) +
+      " " + p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+  }
+
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+
+  /* iPad/iPhone: play the sound even when the device is in silent mode (Safari 16.4+) */
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+
+  /* Replaces the sender used by the installation: save here first, then send. */
+  sendDataToGoogleSheets = function (data) {
+    let savedLocally = false;
+    try {
+      const list = readAll();
+      list.push({
+        id: Date.now() + "-" + Math.floor(Math.random() * 1e6),
+        savedAt: localStamp(new Date()),
+        sent: false,
+        data: data
+      });
+      writeAll(list);
+      savedLocally = true;
+    } catch (e) {
+      console.error("Could not save on this device:", e);
+    }
+    if (savedLocally) {
+      setTimeout(syncPending, 500);
+      return Promise.resolve({ success: true, savedLocally: true });
+    }
+    return sendToSheet(data);   // storage failed: fall back to the original behaviour
+  };
+
+  async function syncPending() {
+    if (syncing) return;
+    const pending = readAll().filter(r => !r.sent);
+    if (!pending.length) { lastSyncNote = "Everything has been sent to the Google Sheet."; render(); return; }
+    if (navigator.onLine === false) { lastSyncNote = "No internet — " + pending.length + " waiting to be sent."; render(); return; }
+    syncing = true;
+    let sentNow = 0, failed = 0;
+    for (const rec of pending) {
+      try {
+        await sendToSheet(rec.data);
+        const list = readAll();
+        const item = list.find(r => r.id === rec.id);
+        if (item) { item.sent = true; item.sentAt = localStamp(new Date()); writeAll(list); }
+        sentNow++;
+      } catch (e) {
+        failed++;
+        break;   // stop on the first failure and try again later
+      }
+    }
+    syncing = false;
+    const left = readAll().filter(r => !r.sent).length;
+    lastSyncNote = failed
+      ? "Google Sheet not reachable right now (" + localStamp(new Date()) + "). " + left + " waiting; will retry automatically."
+      : (sentNow ? "Sent " + sentNow + " to the Google Sheet. " : "") + (left ? left + " still waiting." : "Everything has been sent to the Google Sheet.");
+    render();
+  }
+
+  window.addEventListener("online", syncPending);
+  setInterval(syncPending, 120000);
+  setTimeout(syncPending, 4000);
+
+  /* ---------- export ---------- */
+
+  function flatten(obj, prefix, out) {
+    Object.keys(obj || {}).forEach(k => {
+      const v = obj[k], key = prefix ? prefix + "." + k : k;
+      if (v && typeof v === "object" && !Array.isArray(v)) flatten(v, key, out);
+      else out[key] = Array.isArray(v) ? v.join(" ") : v;
+    });
+    return out;
+  }
+
+  function toCsv(list) {
+    const rows = list.map(r => Object.assign(
+      { savedAt: r.savedAt, id: r.id, sentToGoogleSheet: r.sent ? "yes" : "no" },
+      flatten(r.data, "", {})
+    ));
+    const cols = [];
+    rows.forEach(row => Object.keys(row).forEach(k => { if (!cols.includes(k)) cols.push(k); }));
+    const cell = v => {
+      if (v === undefined || v === null) return "";
+      let s = String(v);
+      if (typeof v === "string" && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
+    return "﻿" + [cols.join(",")]
+      .concat(rows.map(row => cols.map(c => cell(row[c])).join(",")))
+      .join("\r\n");
+  }
+
+  function download(text, name, type) {
+    try {
+      const url = URL.createObjectURL(new Blob([text], { type: type }));
+      const a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      say("Download started: " + name + ". If nothing appears, use COPY CSV and paste it into a note or email.");
+    } catch (e) {
+      say("This browser blocked the download. Use COPY CSV instead.");
+    }
+  }
+
+  async function copy(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      say("Copied. Paste it into a spreadsheet, a note or an email.");
+    } catch (e) {
+      const t = document.createElement("textarea");
+      t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e2) {}
+      t.remove();
+      say(ok ? "Copied. Paste it into a spreadsheet, a note or an email." : "Copy was blocked by this browser. Use DOWNLOAD CSV instead.");
+    }
+  }
+
+  /* ---------- panel ---------- */
+
+  const panel = document.getElementById("dataPanel");
+  const msg = document.getElementById("dpMsg");
+  const today = () => localStamp(new Date()).slice(0, 10);
+  let clearArmed = null;
+
+  function say(t) { msg.textContent = t; }
+
+  function td(text, cls) {
+    const c = document.createElement("td");
+    c.textContent = text === undefined || text === null ? "" : String(text);
+    if (cls) c.className = cls;
+    return c;
+  }
+
+  function render() {
+    if (panel.style.display !== "block") return;
+    const list = readAll();
+    const withQ = list.filter(r => r.data && r.data.questionnaire).length;
+    const waiting = list.filter(r => !r.sent).length;
+    document.getElementById("dpSummary").textContent =
+      list.length + " session" + (list.length === 1 ? "" : "s") + " saved on this device, " +
+      withQ + " with a questionnaire. " + waiting + " not yet sent to the Google Sheet.";
+    document.getElementById("dpSync").textContent = lastSyncNote;
+    const off = document.getElementById("dpOffline");
+    if (window.caches && navigator.serviceWorker && location.protocol !== "file:") {
+      caches.keys().then(keys => Promise.all(keys.map(k => caches.open(k).then(c => c.keys()))))
+        .then(lists => {
+          const n = lists.reduce((s, l) => s + l.length, 0);
+          off.textContent = n >= 12
+            ? "Offline: ready — this app works without internet on this device."
+            : "Offline: not ready yet — keep the internet on and the app open until this says ready.";
+        }).catch(() => { off.textContent = ""; });
+    } else { off.textContent = ""; }
+    const body = document.querySelector("#dpTable tbody");
+    body.textContent = "";
+    list.slice().reverse().slice(0, 300).forEach(r => {
+      const d = r.data || {}, q = d.questionnaire || null;
+      const tr = document.createElement("tr");
+      const ratings = q && q.ratings
+        ? ["personalisation", "attention", "immersion", "environment", "return"]
+            .map(k => q.ratings[k] === "prefer_not_to_answer" ? "–" : (q.ratings[k] ?? "")).join(" · ")
+        : "no questionnaire";
+      const mins = Math.floor((d.sessionDuration || 0) / 60), secs = (d.sessionDuration || 0) % 60;
+      tr.append(
+        td(r.savedAt), td(mins + ":" + String(secs).padStart(2, "0")), td((d.language || "").toUpperCase()),
+        td(d.musicCorner), td(d.musicIntensity), td(d.environmentIntensity),
+        td(ratings), td(q && q.comments ? q.comments.experience : "", "dp-c"), td(r.sent ? "sent" : "waiting")
+      );
+      body.appendChild(tr);
+    });
+  }
+
+  function openPanel() { panel.style.display = "block"; say(""); render(); }
+  function closePanel() {
+    panel.style.display = "none";
+    if (location.hash === "#data") history.replaceState(null, "", location.pathname + location.search);
+  }
+
+  document.getElementById("dpClose").addEventListener("click", closePanel);
+  document.getElementById("dpCsv").addEventListener("click", () => download(toCsv(readAll()), "fountains-responses-" + today() + ".csv", "text/csv;charset=utf-8"));
+  document.getElementById("dpJson").addEventListener("click", () => download(JSON.stringify(readAll(), null, 2), "fountains-responses-" + today() + ".json", "application/json"));
+  document.getElementById("dpCopy").addEventListener("click", () => copy(toCsv(readAll())));
+  document.getElementById("dpSend").addEventListener("click", async e => {
+    const b = e.currentTarget; b.disabled = true; say("Sending…");
+    await syncPending(); b.disabled = false; say(lastSyncNote);
+  });
+  document.getElementById("dpClear").addEventListener("click", e => {
+    const b = e.currentTarget, n = readAll().length;
+    if (!n) { say("There is nothing to delete."); return; }
+    if (!clearArmed) {
+      b.textContent = "TAP AGAIN TO DELETE " + n + " — CANNOT BE UNDONE";
+      clearArmed = setTimeout(() => { clearArmed = null; b.textContent = "DELETE ALL"; }, 5000);
+      return;
+    }
+    clearTimeout(clearArmed); clearArmed = null; b.textContent = "DELETE ALL";
+    try { localStorage.removeItem(STORE_KEY); } catch (err) {}
+    say("All saved responses were deleted from this device."); render();
+  });
+
+  /* 5 quick taps in the top-left corner opens the panel */
+  let taps = [];
+  document.getElementById("dataHotspot").addEventListener("pointerdown", e => {
+    e.preventDefault(); e.stopPropagation();
+    const now = Date.now();
+    taps = taps.filter(t => now - t < 3000); taps.push(now);
+    if (taps.length >= 5) { taps = []; openPanel(); }
+  });
+
+  function checkHash() { if (location.hash === "#data") openPanel(); }
+  window.addEventListener("hashchange", checkHash);
+  checkHash();
+
+})();
+</script>
+
+<!-- =====================================================
+     iPAD 2017 LAYOUT (added on top of the Galaxy Tab layout; installation code unchanged)
+     Portrait: video on top, mood square in the middle,
+     environment knob bottom-left, music knob bottom-right, FINISH between them.
+===================================================== -->
+<style id="ipad-2017-layout">
+:root { --k: clamp(96px, 12vh, 124px); }
+
+/* Side sliders use the full height of the video frame; labels sit above and below the track */
+#installation .left-control,
+#installation .right-control {
+  grid-row: 1 / 4 !important;
+  height: 100% !important;
+  justify-content: space-between !important;
+  padding: 2px 0 !important;
+}
+#installation .side-control .vertical-label {
+  font-size: 12px !important; letter-spacing: 1.5px !important; line-height: 1 !important;
+  color: #f2f2f2 !important; white-space: nowrap !important;
+}
+#installation .side-control input[type="range"] { touch-action: none !important; }
+#installation .control span { font-size: 12px !important; letter-spacing: 1.5px !important; color: #f2f2f2 !important; }
+
+/* Bigger knobs; the pointer line scales with the knob */
+#installation .intensity-knob {
+  width: var(--k) !important; height: var(--k) !important;
+  border-width: 2px !important; flex: none !important;
+}
+#installation .knob-indicator {
+  width: 3px !important;
+  height: calc(var(--k) * 0.22) !important;
+  top: calc(var(--k) * 0.08) !important;
+  left: calc(50% - 1.5px) !important;
+  transform-origin: 1.5px calc(var(--k) * 0.42 - 2px) !important;
+}
+#installation .intensity-section { gap: 12px !important; align-items: center !important; }
+#installation .intensity-label {
+  font-size: 12px !important; letter-spacing: 1.5px !important; color: #e6e6e6 !important;
+  text-align: center !important;
+}
+#installation .intensity-value { font-size: 15px !important; margin-top: 0 !important; color: #ccc !important; }
+#installation .corner-label { font-size: 11px !important; }
+#installation .mood-instruction { font-size: 10px !important; }
+#finishButton { padding: 15px 34px !important; font-size: 13px !important; min-height: 48px !important; }
+
+/* Consent text: never cut off inside the video frame */
+#startOverlay { overflow-y: auto !important; align-items: flex-start !important; -webkit-overflow-scrolling: touch !important; }
+#startOverlay .consent-box { margin: auto !important; }
+
+/* ---------- PORTRAIT (main iPad layout) ---------- */
+@media (orientation: portrait) {
+  html, body { height: 100% !important; overflow: hidden !important; }
+  #installation {
+    position: fixed !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important;
+    width: 100% !important; height: 100% !important; min-height: 0 !important;
+    transform: none !important; overflow: hidden !important; display: block !important;
+    padding: 18px 20px 22px !important;
+  }
+  #installation .installation-layout {
+    height: 100% !important; display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    gap: 10px !important; align-items: stretch !important;
+  }
+  #installation .canvas { width: 100% !important; height: auto !important; aspect-ratio: 1.55 / 1 !important; }
+  #installation .mood-section {
+    display: grid !important; height: 100% !important; min-height: 0 !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr) auto !important;
+    align-items: center !important; justify-items: center !important;
+  }
+  #installation .mood-square { grid-column: 2; grid-row: 2; width: min(400px, 58vw) !important; height: clamp(170px, 23vh, 250px) !important; }
+  #installation .mood-instruction { grid-column: 2; grid-row: 3; }
+  #installation .intensity-controls { display: contents !important; }
+  #installation .intensity-section:first-child { grid-column: 1; grid-row: 5; justify-self: start !important; align-self: end !important; }
+  #installation .intensity-section:last-child { grid-column: 3; grid-row: 5; justify-self: end !important; align-self: end !important; }
+  #installation .intensity-label { white-space: nowrap !important; }
+  #installation .finish-section { grid-column: 2; grid-row: 5; margin: 0 !important; align-self: center !important; }
+}
+
+/* ---------- LANDSCAPE (still works if the iPad is turned) ---------- */
+@media (orientation: landscape) {
+  :root { --k: clamp(78px, 11vh, 96px); }
+  #installation .intensity-controls { gap: 18px !important; }
+  #installation .intensity-label { white-space: normal !important; max-width: 110px !important; line-height: 1.4 !important; min-height: 2.8em !important; }
+}
+</style>
+
+<script>
+(function () {
+  /* The iPad shows the installation upright (not rotated), so touches on the
+     knobs need no rotation correction. (The Galaxy version already did this for the mood dot.) */
+  isRotatedTablet = function () { return false; };
+
+  /* Knobs turn like real knobs: hold and move the finger round the knob,
+     clockwise to raise, anticlockwise to lower. Only the AMOUNT the finger turns is used,
+     never where it points, so the value can never jump between 0 and 100.
+     It stops at 0 and 100 (end stops). A tap alone changes nothing. */
+  var knobDrag = {};
+  function fingerAngle(event, knob) {
+    var r = knob.getBoundingClientRect();
+    var dx = event.clientX - (r.left + r.width / 2);
+    var dy = event.clientY - (r.top + r.height / 2);
+    return { angle: Math.atan2(dy, dx) * 180 / Math.PI, dist: Math.sqrt(dx * dx + dy * dy), size: r.width };
+  }
+  setKnobFromPointer = function (event, knob, type) {
+    var current = type === "music" ? intensity : environmentIntensity;
+    var f = fingerAngle(event, knob);
+    if (event.type === "pointerdown" || !knobDrag[type]) {
+      knobDrag[type] = { last: f.angle };
+      return;
+    }
+    var d = knobDrag[type];
+    /* Too close to the centre the direction is unreliable: follow it, but don't turn */
+    if (f.dist < f.size * 0.12) { d.last = f.angle; return; }
+    var delta = f.angle - d.last;
+    if (delta > 180) delta -= 360;
+    if (delta < -180) delta += 360;
+    d.last = f.angle;
+    var newValue = current + delta * (100 / 270);   // the dial's 270° sweep = 0–100
+    newValue = Math.max(0, Math.min(100, newValue));
+    if (Math.abs(newValue - current) < 0.01) return;
+    if (type === "music") {
+      if (dataConsentGiven && started && Math.abs(newValue - intensity) > 0.5) {
+        adjustmentCounts.musicIntensity++;
+      }
+      intensity = newValue;
+      updateKnobDisplay(intensityKnob, intensity);
+      updateMusicIntensity();
+    } else {
+      if (dataConsentGiven && started && Math.abs(newValue - environmentIntensity) > 0.5) {
+        adjustmentCounts.environmentIntensity++;
+      }
+      environmentIntensity = newValue;
+      updateKnobDisplay(environmentIntensityKnob, environmentIntensity);
+      updateEnvironmentIntensity();
+    }
+  };
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (ev) {
+    [intensityKnob, environmentIntensityKnob].forEach(function (k) {
+      k.addEventListener(ev, function () { knobDrag = {}; });
+    });
+  });
+
+  /* Size each side slider to fit between its two labels, so the words are never covered. */
+  function fitSideSliders() {
+    var cols = document.querySelectorAll("#installation .side-control");
+    var len = Infinity;
+    cols.forEach(function (col) {
+      var longest = 0;
+      col.querySelectorAll(".vertical-label").forEach(function (l) {
+        longest = Math.max(longest, l.getBoundingClientRect().height);
+      });
+      len = Math.min(len, Math.floor(col.clientHeight - 2 * longest - 24));
+    });
+    len = Math.max(80, len);
+    cols.forEach(function (col) {
+      var input = col.querySelector('input[type="range"]');
+      if (input) input.style.setProperty("width", len + "px", "important");
+    });
+  }
+  fitSideSliders();
+  window.addEventListener("resize", fitSideSliders);
+  window.addEventListener("orientationchange", function () { setTimeout(fitSideSliders, 300); });
+  window.addEventListener("load", fitSideSliders);
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(fitSideSliders);
+    ro.observe(document.querySelector("#installation .canvas"));
+  }
+})();
+</script>
+
+<!-- WEB APP (added): installs the installation on the iPad for offline use -->
+<div id="preparingOverlay" style="display:none;position:fixed;inset:0;z-index:2147483002;background:#000;color:#ddd;font-family:Arial,sans-serif;align-items:center;justify-content:center;text-align:center;padding:30px;box-sizing:border-box">
+  <p style="font-size:15px;line-height:1.8;letter-spacing:1px;max-width:460px;margin:0">PREPARING THE INSTALLATION FOR OFFLINE USE<br><span style="font-size:13px;color:#999;letter-spacing:0">First time only. Keep Wi-Fi on; this takes about a minute and the page will restart by itself.</span></p>
+</div>
+<script>
+(function () {
+  var VIDEO_PARTS = ["./fountains.mp4.part1", "./fountains.mp4.part2", "./fountains.mp4.part3", "./fountains.mp4.part4"];
+  var overlay = document.getElementById("preparingOverlay");
+
+  /* Without offline support (very old browsers, or opened as a file): join the video pieces in the page */
+  function joinVideoInPage() {
+    Promise.all(VIDEO_PARTS.map(function (p) {
+      return fetch(p).then(function (r) { if (!r.ok) throw new Error(p); return r.blob(); });
+    })).then(function (blobs) {
+      var s = document.querySelector("#visual source");
+      s.src = URL.createObjectURL(new Blob(blobs, { type: "video/mp4" }));
+      document.getElementById("visual").load();
+    }).catch(function (e) { console.error("Could not load the video pieces:", e); });
+  }
+
+  var secure = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  if (!("serviceWorker" in navigator) || !secure) { joinVideoInPage(); return; }
+
+  var wasControlled = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js").catch(function (e) {
+    console.error("Offline install failed:", e);
+    if (overlay) overlay.style.display = "none";
+    joinVideoInPage();
+  });
+
+  /* First opening: wait until everything is saved on the iPad, then restart once */
+  if (!wasControlled) {
+    if (overlay) overlay.style.display = "flex";
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      location.reload();
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
