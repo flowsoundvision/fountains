@@ -3754,6 +3754,97 @@ setConsentLanguage("en");
   [startButton, noDataButton].forEach(function (b) {
     b.addEventListener("click", startMediaInsideTap, true);
   });
+
+  /* ENVIRONMENTAL SOUND IN STEP WITH THE VIDEO
+     Safari does not change the speed of a video's own sound when that sound goes
+     through Web Audio, so STILLNESS / MOVEMENT left the river sound behind.
+     The river sound (fountain_audio.mp3, taken from the video) is played separately,
+     at exactly the video's speed, into the same effects chain (fountainGain), and is
+     checked against the picture twice a second. Slower = deeper, faster = brighter. */
+  var fountainBuffer = null, fSrc = null, fGain = null, fAnchor = null, lastResync = 0;
+  (function loadFountainAudio() {
+    var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!OAC) return;
+    fetch("fountain_audio.mp3").then(function (r) {
+      if (!r.ok) throw new Error("fountain_audio.mp3 " + r.status);
+      return r.arrayBuffer();
+    }).then(function (data) {
+      var ctx = new OAC(1, 1, 44100);
+      return new Promise(function (ok, fail) { ctx.decodeAudioData(data, ok, fail); });
+    }).then(function (buf) {
+      fountainBuffer = buf;
+      if (started && !finishing) startFountainSound();
+    }).catch(function (e) { console.warn("Separate river sound unavailable, using the video's own:", e); });
+  })();
+
+  function wantedRate() {
+    return (visual.paused || visual.readyState < 3 || visual.seeking) ? 0 : visual.playbackRate;
+  }
+  function fountainPosition() {   // where the river sound is now, in seconds
+    if (!fAnchor) return 0;
+    var d = fountainBuffer.duration;
+    var p = fAnchor.pos + (audioContext.currentTime - fAnchor.t) * fAnchor.rate;
+    return ((p % d) + d) % d;
+  }
+  function stopFountainSound() {
+    if (!fSrc) return;
+    var old = fSrc, oldGain = fGain, now = audioContext.currentTime;
+    try { oldGain.gain.setTargetAtTime(0, now, 0.015); old.stop(now + 0.08); } catch (e) {}
+    setTimeout(function () { try { old.disconnect(); oldGain.disconnect(); } catch (e) {} }, 200);
+    fSrc = null; fGain = null; fAnchor = null;
+  }
+  function startFountainSound() {
+    if (!fountainBuffer || !audioContext || !fountainGain) return;
+    /* stop the video's own sound reaching the effects: only the separate copy is heard */
+    try { visualSource.disconnect(); } catch (e) {}
+    visual.muted = true;
+    stopFountainSound();
+    var now = audioContext.currentTime, rate = wantedRate();
+    var pos = Math.min(visual.currentTime || 0, fountainBuffer.duration - 0.05);
+    fSrc = audioContext.createBufferSource();
+    fSrc.buffer = fountainBuffer;
+    fSrc.loop = true;
+    fSrc.playbackRate.setValueAtTime(rate, now);
+    fGain = audioContext.createGain();
+    fGain.gain.setValueAtTime(0, now);
+    fGain.gain.setTargetAtTime(1, now, 0.015);
+    fSrc.connect(fGain); fGain.connect(fountainGain);
+    fSrc.start(now, pos);
+    fAnchor = { t: now, pos: pos, rate: rate };
+  }
+  function followVideo() {
+    if (!fSrc || !started || finishing) return;
+    var rate = wantedRate(), now = audioContext.currentTime;
+    if (Math.abs(rate - fAnchor.rate) > 0.001) {
+      fAnchor = { t: now, pos: fountainPosition(), rate: rate };
+      fSrc.playbackRate.setValueAtTime(rate, now);
+    }
+    if (rate === 0) return;
+    var d = fountainBuffer.duration, diff = Math.abs(fountainPosition() - visual.currentTime);
+    diff = Math.min(diff, d - diff);
+    if (diff > 0.15 && now - lastResync > 1) {   // drifted: re-align with the picture
+      lastResync = now;
+      startFountainSound();
+    }
+  }
+  ["ratechange", "play", "playing", "pause", "waiting", "seeked"].forEach(function (ev) {
+    visual.addEventListener(ev, function () { setTimeout(followVideo, 0); });
+  });
+  setInterval(followVideo, 500);
+
+  /* start and stop together with the installation's music */
+  var originalStartMusic = startMusicSystem, originalStopMusic = stopMusicSystem;
+  startMusicSystem = function () {
+    originalStartMusic();
+    if (fountainBuffer) startFountainSound();
+  };
+  stopMusicSystem = function () {
+    originalStopMusic();
+    if (audioContext) stopFountainSound();
+  };
+  window.__fountainSync = function () {   // for testing
+    return fSrc ? { sound: +fountainPosition().toFixed(3), video: +visual.currentTime.toFixed(3), rate: fAnchor.rate } : null;
+  };
   setInterval(function () {
     if (started && !finishing && whiteNoise.paused) {
       var p = whiteNoise.play(); if (p && p.catch) p.catch(function () {});
