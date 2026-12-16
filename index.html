@@ -3897,6 +3897,16 @@ setConsentLanguage("en");
                      (typeof musicDelay !== "undefined" && musicDelay && parameter === musicDelay.delayTime);
     originalSmooth(parameter, target, isEchoTime ? Math.min(time, 0.3) : Math.min(time, 0.05));
   };
+  /* Version label on the Saved responses screen, to check which version the iPad runs */
+  (function () {
+    var off = document.getElementById("dpOffline");
+    if (!off) return;
+    var v = document.createElement("p");
+    v.id = "dpVersion";
+    v.textContent = "Version: iPad 8 — speed-synced river and white noise (17 Dec 2026)";
+    off.parentNode.insertBefore(v, off.nextSibling);
+  })();
+
   window.__fountainSync = function () {   // for testing
     return fSrc ? { sound: +fountainPosition().toFixed(3), video: +visual.currentTime.toFixed(3), rate: fAnchor.rate,
       noiseRate: nSrc ? nSrc.playbackRate.value : null } : null;
