@@ -3696,6 +3696,40 @@ setConsentLanguage("en");
 #startOverlay { overflow-y: auto !important; align-items: flex-start !important; -webkit-overflow-scrolling: touch !important; }
 #startOverlay .consent-box { margin: auto !important; }
 
+
+/* Questionnaire: large answer buttons that are easy to tap; the chosen one turns white */
+#questionnaireOverlay .question-text { font-size: 16px !important; line-height: 1.5 !important; }
+#questionnaireOverlay #questionnaireIntro { font-size: 15px !important; }
+#questionnaireOverlay .scale-description { font-size: 14px !important; color: #aaa !important; }
+#questionnaireOverlay .rating-question { padding: 18px 0 !important; }
+#questionnaireOverlay .rating-options { gap: 10px !important; }
+#questionnaireOverlay .rating-option {
+  position: relative !important; display: inline-flex !important;
+  align-items: center !important; justify-content: center !important;
+  min-width: 58px !important; min-height: 52px !important; padding: 0 18px !important;
+  border: 1px solid #777 !important; border-radius: 26px !important;
+  font-size: 18px !important; color: #e6e6e6 !important; background: transparent !important;
+  -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+  box-sizing: border-box !important;
+}
+#questionnaireOverlay .rating-option .prefer-label { font-size: 15px !important; }
+#questionnaireOverlay .rating-option input {
+  position: absolute !important; left: 0 !important; top: 0 !important;
+  width: 100% !important; height: 100% !important; margin: 0 !important;
+  opacity: 0 !important; cursor: pointer !important; -webkit-appearance: none; appearance: none;
+}
+#questionnaireOverlay .rating-option.is-checked,
+#questionnaireOverlay .rating-option:has(input:checked) {
+  background: #fff !important; color: #000 !important; border-color: #fff !important;
+}
+#questionnaireOverlay .written-questions label { font-size: 15px !important; }
+#questionnaireOverlay .written-questions textarea { font-size: 16px !important; min-height: 90px !important; }
+#questionnaireOverlay #questionnaireError { font-size: 14px !important; }
+#submitButton { min-height: 52px !important; padding: 14px 44px !important; font-size: 14px !important; }
+#skipQuestionnaire { font-size: 12px !important; padding: 12px 0 !important; min-height: 44px !important; }
+.invitation-buttons button { min-height: 52px !important; font-size: 12px !important; }
+#invitationText { font-size: 15px !important; }
+
 /* ---------- PORTRAIT (main iPad layout) ---------- */
 @media (orientation: portrait) {
   html, body { height: 100% !important; overflow: hidden !important; }
@@ -3903,9 +3937,21 @@ setConsentLanguage("en");
     if (!off) return;
     var v = document.createElement("p");
     v.id = "dpVersion";
-    v.textContent = "Version: iPad 8 — speed-synced river and white noise (17 Dec 2026)";
+    v.textContent = "Version: iPad 9 — large questionnaire buttons (17 Dec 2026)";
     off.parentNode.insertBefore(v, off.nextSibling);
   })();
+
+
+  /* Questionnaire: mark the chosen answer (also for Safari versions without :has) */
+  function markAnswers() {
+    document.querySelectorAll("#questionnaireOverlay .rating-option").forEach(function (l) {
+      var i = l.querySelector("input");
+      l.classList.toggle("is-checked", !!(i && i.checked));
+    });
+  }
+  questionnaireOverlay.addEventListener("change", markAnswers);
+  var originalResetQuestionnaire = resetQuestionnaire;
+  resetQuestionnaire = function () { originalResetQuestionnaire(); markAnswers(); };
 
   window.__fountainSync = function () {   // for testing
     return fSrc ? { sound: +fountainPosition().toFixed(3), video: +visual.currentTime.toFixed(3), rate: fAnchor.rate,
