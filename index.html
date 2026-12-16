@@ -3984,13 +3984,29 @@ setConsentLanguage("en");
     joinVideoInPage();
   });
 
-  /* First opening: wait until everything is saved on the iPad, then restart once */
-  if (!wasControlled) {
-    if (overlay) overlay.style.display = "flex";
-    navigator.serviceWorker.addEventListener("controllerchange", function () {
-      location.reload();
-    });
+  /* First opening: wait until everything is saved on the iPad, then restart once.
+     Later: when a new version has been saved, restart only while the start screen is showing. */
+  var updateWaiting = false;
+  function idle() {
+    var shown = function (id) { var el = document.getElementById(id); return el && getComputedStyle(el).display !== "none"; };
+    return !started && !finishing && shown("startOverlay") &&
+      !shown("invitationOverlay") && !shown("questionnaireOverlay") && !shown("thankYouOverlay") && !shown("dataPanel");
   }
+  if (!wasControlled && overlay) overlay.style.display = "flex";
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (!wasControlled || idle()) location.reload();
+    else updateWaiting = true;
+  });
+  setInterval(function () { if (updateWaiting && idle()) location.reload(); }, 5000);
+
+  /* Look for a new version when the app opens, and every 30 minutes while online */
+  function checkForUpdate() {
+    if (navigator.onLine === false) return;
+    navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update().catch(function () {}); });
+  }
+  setTimeout(checkForUpdate, 3000);
+  setInterval(checkForUpdate, 30 * 60 * 1000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) checkForUpdate(); });
 })();
 </script>
 

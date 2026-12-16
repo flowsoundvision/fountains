@@ -2,7 +2,7 @@
    The video is uploaded in pieces (hosts like Netlify limit file size);
    it is joined back into one file here and saved on the device.
    Change VERSION whenever you upload new files, so tablets pick them up. */
-const VERSION = "fountains-ipad-v5";
+const VERSION = "fountains-ipad-v6";
 const FILES = [
   "./", "./index.html", "./manifest.webmanifest",
   "./whitenoise.mp3", "./fountain_audio.mp3", "./keys.mp3", "./guitar.mp3", "./bass.mp3", "./percussion.mp3",
@@ -65,10 +65,31 @@ async function partial(request, response) {
 self.addEventListener("fetch", event => {
   const req = event.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return; // Google Sheet etc. go straight out
+  /* The page itself: try the website first (so updates arrive), the saved copy if offline or slow */
+  const path = new URL(req.url).pathname;
+  if (req.mode === "navigate" || path.endsWith("/") || path.endsWith("/index.html")) {
+    event.respondWith((async () => {
+      const cache = await caches.open(VERSION);
+      try {
+        const fresh = await Promise.race([
+          fetch(req, { cache: "no-store" }),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("slow")), 4000))
+        ]);
+        if (fresh && fresh.ok) {
+          if (path.endsWith("/") || path.endsWith("/index.html")) {
+            await Promise.all([cache.put("./", fresh.clone()), cache.put("./index.html", fresh.clone())]);
+          }
+          return fresh;
+        }
+      } catch (e) {}
+      return (await cache.match(req, { ignoreSearch: true })) || (await cache.match("./index.html")) ||
+        new Response("Offline", { status: 503 });
+    })());
+    return;
+  }
   event.respondWith((async () => {
     const cache = await caches.open(VERSION);
     let hit = await cache.match(req, { ignoreSearch: true });
-    if (!hit && req.mode === "navigate") hit = await cache.match("./index.html");
     if (hit) return req.headers.has("range") ? partial(req, hit) : hit;
     try { return await fetch(req); }
     catch (e) { return new Response("Offline", { status: 503 }); }
